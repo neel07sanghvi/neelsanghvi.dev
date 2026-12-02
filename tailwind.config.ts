@@ -2,7 +2,12 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
   prefix: "",
   theme: {
     container: {
@@ -14,9 +19,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['Space Grotesk', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        heading: ["Space Grotesk", "sans-serif"],
+        body: ["Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"],
+        serif: ["Playfair Display", "Georgia", "serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,27 +58,16 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // Section-specific backgrounds
-        hero: "hsl(var(--hero-bg))",
-        about: "hsl(var(--about-bg))",
-        experience: "hsl(var(--experience-bg))",
-        skills: "hsl(var(--skills-bg))",
-        projects: "hsl(var(--projects-bg))",
-        contact: "hsl(var(--contact-bg))",
-        // Accent colors
-        "accent-blue": "hsl(var(--accent-blue))",
-        "accent-amber": "hsl(var(--accent-amber))",
-        "accent-cyan": "hsl(var(--accent-cyan))",
-        "accent-pink": "hsl(var(--accent-pink))",
-        "accent-purple": "hsl(var(--accent-purple))",
-        "accent-orange": "hsl(var(--accent-orange))",
-        // Skill colors
-        "skill-frontend": "hsl(var(--skill-frontend))",
-        "skill-backend": "hsl(var(--skill-backend))",
-        "skill-database": "hsl(var(--skill-database))",
-        "skill-languages": "hsl(var(--skill-languages))",
-        "skill-devops": "hsl(var(--skill-devops))",
-        "skill-ai": "hsl(var(--skill-ai))",
+        // Portfolio-specific
+        clay: "hsl(var(--color-accent))",
+        "clay-hover": "hsl(var(--color-accent-hover))",
+        taupe: "hsl(var(--color-taupe))",
+        surface: "hsl(var(--color-surface))",
+        "surface-hover": "hsl(var(--color-surface-hover))",
+        "text-primary": "hsl(var(--color-text))",
+        "text-secondary": "hsl(var(--color-text-secondary))",
+        "text-muted": "hsl(var(--color-text-muted))",
+        online: "hsl(var(--color-online))",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -80,38 +75,23 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
         },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        "pulse-glow": {
-          "0%, 100%": { opacity: "0.4" },
-          "50%": { opacity: "1" },
-        },
-        "float": {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-        "typewriter": {
-          from: { width: "0" },
-          to: { width: "100%" },
-        },
-        "blink": {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0" },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
-        "float": "float 3s ease-in-out infinite",
-        "typewriter": "typewriter 2s steps(20) forwards",
-        "blink": "blink 1s step-end infinite",
+        marquee: "marquee 30s linear infinite",
+        "fade-up": "fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "fade-in": "fade-in 0.6s ease forwards",
       },
     },
   },

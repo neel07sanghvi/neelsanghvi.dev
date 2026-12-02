@@ -1,163 +1,195 @@
-import { motion } from 'framer-motion';
-import FloatingOrbs from '@/components/ui/FloatingOrbs';
-import AnimatedCounter from '@/components/ui/AnimatedCounter';
-import TextReveal from '@/components/ui/TextReveal';
+import { motion, useInView } from 'framer-motion';
+import { useRef, useState } from 'react';
 
 const stats = [
-  { end: 3, suffix: '+', label: 'Years Experience' },
-  { end: 500, suffix: '+', label: 'LeetCode Problems' },
-  { end: 9.11, suffix: '', label: 'CGPA (B.Tech)' },
+  { value: '3+', label: 'Years building production systems' },
+  { value: '500+', label: 'LeetCode problems solved' },
+  { value: '9.11', label: 'CGPA — B.Tech, GTU' },
+];
+
+const focusAreas = [
+  {
+    label: 'LLM Evaluation',
+    detail: 'Building deterministic eval pipelines that catch regressions before release',
+    icon: '⎔',
+  },
+  {
+    label: 'Retrieval Systems',
+    detail: 'Hybrid BM25 + vector search with RRF re-ranking, sub-800ms p50',
+    icon: '◇',
+  },
+  {
+    label: 'Multi-Agent Orchestration',
+    detail: 'Temporal-orchestrated systems processing 3M+ documents from 138 sources',
+    icon: '△',
+  },
+  {
+    label: 'Production Infrastructure',
+    detail: 'Plan-tier quotas, scoped JWTs, audit trails, runtime kill switches',
+    icon: '□',
+  },
 ];
 
 const achievements = [
   {
-    title: '1st Place – ACM ICPC (University Level)',
-    source: 'Advanced to Regional Finals',
-    url: 'https://leetcode.com/neel___07/'
+    title: '1st Place — ACM ICPC (University)',
+    subtitle: 'Advanced to Regional Finals',
+    url: 'https://leetcode.com/neel___07/',
   },
   {
-    title: 'Why C++ is Best for Competitive Programming?',
-    source: 'GeeksforGeeks – Published Article',
-    url: 'https://www.geeksforgeeks.org/cpp/why-cpp-is-best-for-competitive-programming/'
-  },
-  {
-    title: 'Frontend Developer Certificate',
-    source: 'HackerRank',
-    url: 'https://www.hackerrank.com/certificates/f4cd71c80533'
-  },
-  {
-    title: 'Problem Solving Intermediate',
-    source: 'HackerRank',
-    url: 'https://www.hackerrank.com/certificates/8efc8c0c075b'
+    title: 'Published: Why C++ for Competitive Programming',
+    subtitle: 'GeeksforGeeks',
+    url: 'https://www.geeksforgeeks.org/cpp/why-cpp-is-best-for-competitive-programming/',
   },
 ];
 
-const About = () => {
+const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-60px' });
+
   return (
-    <section id="about" className="relative min-h-screen py-24 md:py-32 overflow-hidden bg-section-about">
-      {/* Floating orbs background */}
-      <FloatingOrbs count={6} />
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
-      {/* Gradient overlay - sunrise effect */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-accent-blue/10 to-transparent blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-gradient-to-tl from-accent-blue/5 to-transparent blur-3xl" />
-      </div>
+const About = () => {
+  const [hoveredArea, setHoveredArea] = useState<number | null>(null);
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
+  return (
+    <section id="about" className="py-24 md:py-32">
+      <div className="max-w-6xl mx-auto px-6 md:px-10">
         {/* Section header */}
-        <TextReveal className="mb-16">
-          <motion.span
-            className="text-accent-blue text-sm font-medium uppercase tracking-[0.3em] mb-4 block"
-          >
-            About Me
-          </motion.span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground">
-            The Engineer Behind
-            <br />
-            <span className="text-muted-foreground">The Systems</span>
-          </h2>
-        </TextReveal>
+        <FadeIn>
+          <div className="flex items-baseline gap-4 mb-12">
+            <span className="section-number">01</span>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-[hsl(var(--color-text))]">
+              About
+            </h2>
+          </div>
+        </FadeIn>
 
-        {/* Content grid */}
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
-          {/* Bio text - left side */}
-          <div className="space-y-6">
-            <TextReveal delay={0.1}>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                I'm a <span className="text-foreground font-medium">Software Engineer</span> with 3+ years of experience
-                building production systems in Golang, Python, and TypeScript. I work across the stack — from
-                multi-agent AI pipelines and RAG retrieval systems to distributed ingestion
-                infrastructure and cloud-native backends.
+        <div className="grid md:grid-cols-[1.1fr_1fr] gap-12 lg:gap-20 items-start">
+          {/* Bio */}
+          <div className="space-y-5">
+            <FadeIn delay={0.1}>
+              <p className="text-[15px] md:text-base text-[hsl(var(--color-text-secondary))] leading-relaxed">
+                I'm a{' '}
+                <span className="text-[hsl(var(--color-text))] font-medium">Software Engineer</span>{' '}
+                with 3+ years of experience building production AI infrastructure.
+                I work across the stack — from multi-agent pipelines and RAG retrieval
+                systems to distributed ingestion infrastructure and cloud-native backends.
               </p>
-            </TextReveal>
+            </FadeIn>
 
-            <TextReveal delay={0.2}>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Currently at <span className="text-accent-blue">Instead</span>, I build LLM evaluation platforms,
-                Temporal-orchestrated data pipelines processing 3M+ documents, and hybrid search systems
-                that hold sub-800ms p50 latency. Previously shipped full-stack products at 6thStreet and Neomenta
-                across e-commerce, real-time collaboration, and enterprise automation.
+            <FadeIn delay={0.15}>
+              <p className="text-[15px] md:text-base text-[hsl(var(--color-text-secondary))] leading-relaxed">
+                Currently at{' '}
+                <span className="text-clay font-medium">Instead</span>, building
+                LLM evaluation platforms, Temporal-orchestrated data pipelines
+                processing 3M+ documents, and hybrid search systems holding sub-800ms
+                p50 latency.
               </p>
-            </TextReveal>
+            </FadeIn>
 
-            <TextReveal delay={0.3}>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                B.Tech in Information Technology from Gujarat Technological
-                University <span className="text-accent-blue">(CGPA: 9.11)</span>. Secured 1st place in ACM ICPC
-                at university level and advanced to Regional Finals. I love hard problems — 500+ solved on LeetCode.
+            <FadeIn delay={0.2}>
+              <p className="text-[15px] md:text-base text-[hsl(var(--color-text-secondary))] leading-relaxed">
+                B.Tech in Information Technology from Gujarat Technological University{' '}
+                <span className="text-clay">(CGPA: 9.11)</span>. Secured 1st place
+                in ACM ICPC at university level and advanced to Regional Finals.
               </p>
-            </TextReveal>
+            </FadeIn>
 
-            {/* Decorative line */}
-            <TextReveal delay={0.4}>
-              <div className="pt-6">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
-                  className="h-px bg-gradient-to-r from-accent-blue/50 via-accent-blue to-transparent origin-left"
-                />
+            {/* Stats */}
+            <FadeIn delay={0.25}>
+              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/[0.06]">
+                {stats.map((stat) => (
+                  <div key={stat.label}>
+                    <div className="text-xl md:text-2xl font-heading font-bold text-[hsl(var(--color-text))] mb-0.5">
+                      {stat.value}
+                    </div>
+                    <div className="text-[10px] font-mono text-[hsl(var(--color-text-muted))] leading-tight tracking-wide">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
               </div>
-            </TextReveal>
+            </FadeIn>
           </div>
 
-          {/* Stats grid - right side */}
+          {/* Right side — What I Build (interactive) + Achievements */}
           <div className="space-y-8">
-            <div className="grid grid-cols-3 gap-4">
-              {stats.map((stat, index) => (
-                <AnimatedCounter
-                  key={stat.label}
-                  end={stat.end}
-                  suffix={stat.suffix}
-                  label={stat.label}
-                  duration={2 + index * 0.2}
-                />
-              ))}
-            </div>
+            {/* Focus Areas — interactive hover cards */}
+            <FadeIn delay={0.15}>
+              <h3 className="font-mono text-[11px] text-clay tracking-[1.5px] uppercase mb-4">
+                What I build
+              </h3>
+              <div className="space-y-2">
+                {focusAreas.map((area, i) => (
+                  <motion.div
+                    key={area.label}
+                    onMouseEnter={() => setHoveredArea(i)}
+                    onMouseLeave={() => setHoveredArea(null)}
+                    className="group relative p-4 rounded-lg border border-white/[0.04] hover:border-clay/20 hover:bg-surface/80 transition-all duration-300 cursor-default"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="text-clay/60 text-sm mt-0.5 font-mono group-hover:text-clay transition-colors">
+                        {area.icon}
+                      </span>
+                      <div>
+                        <p className="text-[14px] text-[hsl(var(--color-text))] font-medium group-hover:text-clay transition-colors">
+                          {area.label}
+                        </p>
+                        <motion.p
+                          initial={false}
+                          animate={{
+                            height: hoveredArea === i ? 'auto' : 0,
+                            opacity: hoveredArea === i ? 1 : 0,
+                          }}
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                          className="text-[12px] text-[hsl(var(--color-text-muted))] leading-relaxed overflow-hidden"
+                        >
+                          <span className="block pt-1">{area.detail}</span>
+                        </motion.p>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </FadeIn>
 
-            {/* Certificates & Articles */}
-            <TextReveal delay={0.5}>
-              <div className="space-y-3">
-                <h3 className="text-sm font-medium uppercase tracking-[0.2em] text-accent-blue mb-4">
-                  Achievements & Publications
-                </h3>
+            {/* Achievements */}
+            <FadeIn delay={0.25}>
+              <h3 className="font-mono text-[11px] text-clay tracking-[1.5px] uppercase mb-3">
+                Achievements
+              </h3>
+              <div className="space-y-2">
                 {achievements.map((item) => (
-                  <motion.a
+                  <a
                     key={item.title}
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    initial={{ opacity: 1 }}
-                    animate={{ opacity: 1 }}
-                    className="group block p-4 rounded-lg border border-accent-blue/20 bg-accent-blue/5 hover:bg-accent-blue/10 hover:border-accent-blue/40 transition-all duration-300"
+                    className="group block p-3 rounded-lg border border-white/[0.04] hover:border-white/[0.1] hover:bg-surface/50 transition-all duration-300"
                   >
-                    <p className="text-foreground font-medium group-hover:text-accent-blue transition-colors">
+                    <p className="text-[13px] text-[hsl(var(--color-text))] font-medium group-hover:text-clay transition-colors">
                       {item.title}
                     </p>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      {item.source}
+                    <p className="text-[11px] text-[hsl(var(--color-text-muted))] mt-0.5">
+                      {item.subtitle}
                     </p>
-                  </motion.a>
+                  </a>
                 ))}
               </div>
-            </TextReveal>
+            </FadeIn>
           </div>
         </div>
-
-        {/* Bottom accent */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8 }}
-          className="mt-24 text-center"
-        >
-          <p className="text-sm text-muted-foreground/50 uppercase tracking-widest">
-            Scroll to explore my journey
-          </p>
-        </motion.div>
       </div>
     </section>
   );

@@ -1,77 +1,57 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Portfolio Design System - "Dark to Warm" Journey
-   All colors in HSL format */
-
 @layer base {
   :root {
-    /* Section gradient colors - flowing transitions */
-    --color-hero-start: 224 71% 3%;       /* #030712 near black */
-    --color-hero-end: 222 47% 11%;        /* #0f172a slate */
-    --color-about-end: 220 52% 10%;       /* #0c1929 warm slate */
-    --color-experience-end: 222 55% 9%;   /* #0a1525 deep slate */
-    --color-skills-mid: 226 71% 2%;       /* #020617 deep space */
-    --color-projects-end: 222 47% 11%;    /* #0f172a slate */
-    --color-contact-end: 220 39% 11%;     /* #111827 warm end */
-    
-    /* Keep skills-bg for backwards compat */
-    --skills-bg: 226 71% 2%;
+    /* Warm editorial palette */
+    --color-bg: 20 10% 4%;              /* #0c0b0a warm near-black */
+    --color-surface: 20 7% 8%;          /* #141312 card surface */
+    --color-surface-hover: 20 7% 11%;   /* #1c1b19 */
 
-    /* Accent colors by section */
-    --accent-blue: 217 91% 60%;      /* #3B82F6 soft blue */
-    --accent-amber: 38 92% 50%;      /* #F59E0B amber/gold */
-    --accent-cyan: 187 94% 49%;      /* #22D3EE cyan */
-    --accent-pink: 330 81% 60%;      /* #EC4899 pink */
-    --accent-purple: 263 70% 58%;    /* #8B5CF6 purple */
-    --accent-orange: 25 95% 53%;     /* #F97316 orange */
-    
-    /* Skill category colors */
-    --skill-frontend: 217 92% 69%;   /* #60A5FA blue */
-    --skill-backend: 160 84% 52%;    /* #34D399 green */
-    --skill-database: 330 71% 66%;   /* #F472B6 pink */
-    --skill-languages: 263 70% 71%;  /* #A78BFA purple */
-    --skill-devops: 27 96% 61%;      /* #FB923C orange */
-    --skill-ai: 45 93% 58%;          /* #FBBF24 gold */
+    --color-text: 30 14% 89%;           /* #e8e3db warm off-white */
+    --color-text-secondary: 28 7% 56%;  /* #9a9185 taupe */
+    --color-text-muted: 25 6% 46%;      /* #7a756e dim taupe */
 
-    /* Core design tokens */
-    --background: 224 71% 3%;
-    --foreground: 0 0% 100%;
+    --color-accent: 18 60% 54%;         /* #d97a4f clay orange */
+    --color-accent-hover: 18 60% 48%;   /* darker clay */
+    --color-taupe: 30 11% 68%;          /* #b7ab98 warm taupe */
 
-    --card: 220 60% 8%;
-    --card-foreground: 0 0% 100%;
+    --color-border: 0 0% 100% / 0.06;   /* ultra-thin hairline */
+    --color-border-hover: 0 0% 100% / 0.12;
 
-    --popover: 220 60% 8%;
-    --popover-foreground: 0 0% 100%;
+    /* Status dot */
+    --color-online: 145 45% 42%;        /* #3a9a5c muted green */
 
-    --primary: 0 0% 100%;
-    --primary-foreground: 224 71% 3%;
-
-    --secondary: 220 26% 14%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 220 26% 14%;
-    --muted-foreground: 220 9% 60%;
-
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 100%;
-
+    /* Core design tokens (shadcn compat) */
+    --background: var(--color-bg);
+    --foreground: var(--color-text);
+    --card: var(--color-surface);
+    --card-foreground: var(--color-text);
+    --popover: var(--color-surface);
+    --popover-foreground: var(--color-text);
+    --primary: var(--color-text);
+    --primary-foreground: var(--color-bg);
+    --secondary: var(--color-surface);
+    --secondary-foreground: var(--color-text);
+    --muted: var(--color-surface);
+    --muted-foreground: var(--color-text-secondary);
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-bg);
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 220 20% 18%;
-    --input: 220 20% 18%;
-    --ring: 217 91% 60%;
-
+    --border: var(--color-border);
+    --input: var(--color-border);
+    --ring: var(--color-accent);
     --radius: 0.75rem;
 
     /* Typography */
     --font-heading: 'Space Grotesk', sans-serif;
     --font-body: 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
+    --font-serif: 'Playfair Display', Georgia, serif;
   }
 }
 
@@ -81,11 +61,13 @@
   }
 
   html {
-    scroll-behavior: auto; /* Lenis handles smooth scrolling */
+    scroll-behavior: auto;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply antialiased;
+    background-color: hsl(var(--color-bg));
+    color: hsl(var(--color-text));
     font-family: var(--font-body);
   }
 
@@ -96,60 +78,14 @@
   code, pre {
     font-family: var(--font-mono);
   }
+
+  ::selection {
+    background-color: hsl(var(--color-accent) / 0.3);
+    color: hsl(var(--color-text));
+  }
 }
 
 @layer components {
-  /* Section gradient backgrounds - flowing transitions */
-  .bg-section-hero {
-    background: linear-gradient(
-      to bottom,
-      hsl(var(--color-hero-start)) 0%,
-      hsl(var(--color-hero-end)) 100%
-    );
-  }
-
-  .bg-section-about {
-    background: linear-gradient(
-      to bottom,
-      hsl(var(--color-hero-end)) 0%,
-      hsl(var(--color-about-end)) 100%
-    );
-  }
-
-  .bg-section-experience {
-    background: linear-gradient(
-      to bottom,
-      hsl(var(--color-about-end)) 0%,
-      hsl(var(--color-experience-end)) 100%
-    );
-  }
-
-  .bg-section-skills {
-    background: linear-gradient(
-      to bottom,
-      hsl(var(--color-experience-end)) 0%,
-      hsl(var(--color-skills-mid)) 40%,
-      hsl(var(--color-skills-mid)) 60%,
-      hsl(var(--color-experience-end)) 100%
-    );
-  }
-
-  .bg-section-projects {
-    background: linear-gradient(
-      to bottom,
-      hsl(var(--color-experience-end)) 0%,
-      hsl(var(--color-projects-end)) 100%
-    );
-  }
-
-  .bg-section-contact {
-    background: linear-gradient(
-      to bottom,
-      hsl(var(--color-projects-end)) 0%,
-      hsl(var(--color-contact-end)) 100%
-    );
-  }
-
   /* Noise texture overlay */
   .noise-overlay {
     position: fixed;
@@ -159,34 +95,91 @@
     height: 100%;
     pointer-events: none;
     z-index: 1000;
-    opacity: 0.03;
+    opacity: 0.025;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   }
 
-  /* Glow effects */
-  .glow-text {
-    text-shadow: 0 0 40px hsl(var(--accent) / 0.4),
-                 0 0 80px hsl(var(--accent) / 0.2);
+  /* Hairline divider */
+  .hairline {
+    height: 1px;
+    background: hsl(var(--color-border));
   }
 
-  .glow-soft {
-    box-shadow: 0 0 40px hsl(var(--accent) / 0.2),
-                0 0 80px hsl(var(--accent) / 0.1);
+  /* Clay accent line */
+  .accent-line {
+    width: 48px;
+    height: 1.5px;
+    background: hsl(var(--color-accent));
+  }
+
+  /* Tech pill */
+  .tech-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    border: 1px solid hsl(var(--color-border-hover));
+    color: hsl(var(--color-taupe));
+    transition: all 0.3s ease;
+  }
+
+  .tech-pill:hover {
+    border-color: hsl(var(--color-accent) / 0.3);
+    color: hsl(var(--color-accent));
+  }
+
+  /* Section number */
+  .section-number {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: hsl(var(--color-accent));
+    letter-spacing: 1px;
+  }
+
+  /* Scrolling marquee */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .marquee-track {
+    display: flex;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* Text reveal animation */
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-up.revealed {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @layer utilities {
-  /* Smooth easing curves */
   .ease-out-expo {
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Hide scrollbar but keep functionality */
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
   }
 }

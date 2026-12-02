@@ -1,132 +1,149 @@
-import { motion } from "framer-motion";
-import TextReveal from "@/components/ui/TextReveal";
-import ProjectCard, { Project } from "@/components/ui/ProjectCard";
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { ExternalLink, Github } from 'lucide-react';
 
-// Projects data aligned with resume + real GitHub repos
-const projects: Project[] = [
+const projects = [
   {
-    title: "AI GitHub Analyzer",
+    title: 'AI GitHub Analyzer',
     description:
-      "AI-powered code analysis tool that processes 100+ GitHub repos in parallel via Server-Sent Events (SSE); manages abort signals and async concurrency to deliver personalised insights in under 8 seconds.",
-    tech: ["Next.js", "TypeScript", "Vercel AI SDK", "GitHub API", "Groq (Llama 3.3)", "Tailwind CSS"],
-    highlights: [
-      "Processes 100+ repositories in parallel with real-time SSE streaming",
-      "Delivers personalised code analysis and feedback in under 8 seconds",
-      "Reached 100+ users within the first week of launch",
-    ],
-    githubUrl: "https://github.com/neel07sanghvi/Roast-My-Github",
-    liveUrl: "https://roast-my-github-pi.vercel.app/",
+      'Processes 100+ GitHub repos in parallel via Server-Sent Events, delivering personalised code analysis and feedback in under 8 seconds. Reached 100+ users in the first week.',
+    tech: ['Next.js', 'TypeScript', 'Vercel AI SDK', 'Groq', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/neel07sanghvi/Roast-My-Github',
+    liveUrl: 'https://roast-my-github-pi.vercel.app/',
   },
   {
-    title: "AI Chat PDF",
+    title: 'AI Chat PDF',
     description:
-      "PDF RAG application that processes documents into searchable vector embeddings using LangChain and Qdrant, enabling fast and contextually relevant query responses over large document collections.",
-    tech: ["Next.js", "Node.js", "Express.js", "LangChain", "OpenAI", "BullMQ", "Qdrant", "Docker"],
-    highlights: [
-      "LangChain + Qdrant for vector embeddings and semantic search",
-      "BullMQ job queue for handling large document processing",
-      "Clerk authentication with per-user document namespacing",
-    ],
-    githubUrl: "https://github.com/neel07sanghvi/AI_Chat_PDF",
+      'RAG application that processes documents into vector embeddings using LangChain and Qdrant, enabling contextually relevant query responses over large document collections.',
+    tech: ['Next.js', 'LangChain', 'OpenAI', 'BullMQ', 'Qdrant', 'Docker'],
+    githubUrl: 'https://github.com/neel07sanghvi/AI_Chat_PDF',
   },
   {
-    title: "Time Tracker",
+    title: 'Time Tracker',
     description:
-      "Comprehensive employee time tracking platform with admin dashboard, web app, and Electron desktop client built in a Turborepo monorepo with JWT auth and real-time cross-platform sync.",
-    tech: ["Turborepo", "Next.js", "React", "TypeScript", "Supabase", "Electron", "PostgreSQL"],
-    highlights: [
-      "Monorepo architecture with admin dashboard, web app, and desktop client",
-      "JWT authentication and real-time sync across platforms",
-      "Automated screenshot capture with secure storage",
-    ],
-    githubUrl: "https://github.com/neel07sanghvi/Time-Tracker",
+      'Employee time tracking platform with admin dashboard, web app, and Electron desktop client built in a Turborepo monorepo with JWT auth and real-time cross-platform sync.',
+    tech: ['Turborepo', 'Next.js', 'TypeScript', 'Supabase', 'Electron', 'PostgreSQL'],
+    githubUrl: 'https://github.com/neel07sanghvi/Time-Tracker',
   },
   {
-    title: "Sa Re Ga Ma",
+    title: 'Sa Re Ga Ma',
     description:
-      "Discord music bot with full playback control and an automated recommendation system powered by YouTube's algorithm, built with Node.js and Puppeteer for headless browser automation.",
-    tech: ["Node.js", "Puppeteer", "Discord.js"],
-    highlights: [
-      "Play, Pause, Resume, Skip, and Stop commands for seamless control",
-      "Automated recommendation system using YouTube's algorithm",
-      "Achieved 10x user growth through enhanced UX",
-    ],
-    githubUrl: "https://github.com/neel07sanghvi/Sa-Re-Ga-Ma",
+      'Discord music bot with full playback control and an automated recommendation system powered by YouTube\'s algorithm. Achieved 10x user growth through enhanced UX.',
+    tech: ['Node.js', 'Puppeteer', 'Discord.js'],
+    githubUrl: 'https://github.com/neel07sanghvi/Sa-Re-Ga-Ma',
   },
 ];
 
-const Projects = () => {
-  return (
-    <section
-      id="projects"
-      className="relative min-h-screen py-24 md:py-32 overflow-hidden bg-section-projects"
-    >
-      {/* Background effects */}
-      <div className="absolute inset-0">
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(hsl(var(--accent-purple) / 0.3) 1px, transparent 1px),
-                             linear-gradient(90deg, hsl(var(--accent-purple) / 0.3) 1px, transparent 1px)`,
-            backgroundSize: "60px 60px",
-          }}
-        />
+const ProjectTile = ({
+  project,
+  index,
+}: {
+  project: (typeof projects)[0];
+  index: number;
+}) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-40px' });
 
-        {/* Gradient orbs */}
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-gradient-radial from-accent-purple/20 via-accent-purple/5 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-gradient-radial from-accent-blue/20 via-accent-blue/5 to-transparent rounded-full blur-3xl" />
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{
+        duration: 0.6,
+        delay: index * 0.1,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className="group relative p-6 md:p-7 rounded-xl border border-white/[0.06] bg-surface/50 hover:border-clay/20 hover:bg-surface transition-all duration-400"
+    >
+      <div className="flex items-start justify-between mb-3">
+        <h3 className="text-lg md:text-xl font-heading font-semibold text-[hsl(var(--color-text))] group-hover:text-clay transition-colors duration-300">
+          {project.title}
+        </h3>
+        <div className="flex gap-2 shrink-0 ml-4">
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-1.5 text-[hsl(var(--color-text-muted))] hover:text-clay transition-colors duration-300"
+            aria-label="Source code"
+          >
+            <Github className="w-[18px] h-[18px]" />
+          </a>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 text-[hsl(var(--color-text-muted))] hover:text-clay transition-colors duration-300"
+              aria-label="Live demo"
+            >
+              <ExternalLink className="w-[18px] h-[18px]" />
+            </a>
+          )}
+        </div>
       </div>
 
-      <div className="container relative z-10 mx-auto px-6 max-w-6xl">
-        {/* Section Header */}
-        <div className="text-center mb-16 md:mb-20">
-          <TextReveal>
-            <motion.span
-              className="inline-block px-4 py-1.5 text-sm font-mono text-accent-cyan border border-accent-cyan/30 rounded-full mb-6"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-            >
-              The Gallery
-            </motion.span>
-          </TextReveal>
+      <p className="text-[13px] text-[hsl(var(--color-text-secondary))] leading-relaxed mb-4">
+        {project.description}
+      </p>
 
-          <TextReveal delay={0.1}>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground">
-              Featured Projects
+      <div className="flex flex-wrap gap-1.5">
+        {project.tech.map((t) => (
+          <span key={t} className="tech-pill">
+            {t}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  );
+};
+
+const Projects = () => {
+  const headerRef = useRef(null);
+  const headerInView = useInView(headerRef, { once: true, margin: '-60px' });
+
+  return (
+    <section id="projects" className="py-24 md:py-32">
+      <div className="max-w-6xl mx-auto px-6 md:px-10">
+        <motion.div
+          ref={headerRef}
+          initial={{ opacity: 0, y: 20 }}
+          animate={headerInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-12"
+        >
+          <div className="flex items-baseline gap-4 mb-3">
+            <span className="section-number">04</span>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-[hsl(var(--color-text))]">
+              Selected work
             </h2>
-          </TextReveal>
+          </div>
+          <p className="text-[14px] font-serif italic text-taupe ml-9">
+            Systems I've shipped
+          </p>
+        </motion.div>
 
-          <TextReveal delay={0.2}>
-            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              A showcase of my work — from AI-powered tools to full-stack applications
-            </p>
-          </TextReveal>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+        <div className="grid md:grid-cols-2 gap-5">
+          {projects.map((project, i) => (
+            <ProjectTile key={project.title} project={project} index={i} />
           ))}
         </div>
 
-        {/* Projects count */}
         <motion.div
-          className="text-center mt-12"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 0.4 }}
+          className="text-center mt-10"
         >
-          <span className="text-sm font-mono text-muted-foreground">
-            {projects.length} projects showcased • More on{" "}
+          <span className="font-mono text-[12px] text-[hsl(var(--color-text-muted))]">
+            {projects.length} projects showcased · More on{' '}
             <a
               href="https://github.com/neel07sanghvi"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent-cyan hover:text-accent-cyan/80 underline underline-offset-4 transition-colors"
+              className="text-clay hover:text-clay-hover underline underline-offset-4 decoration-clay/30 transition-colors"
             >
               GitHub
             </a>

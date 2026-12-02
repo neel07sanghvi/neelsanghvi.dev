@@ -1,0 +1,115 @@
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { RESUME_LINK } from '@/lib/constants';
+
+const navItems = [
+  { label: 'About', href: '#about', section: 'about' },
+  { label: 'Work', href: '#experience', section: 'experience' },
+  { label: 'Projects', href: '#projects', section: 'projects' },
+  { label: 'Contact', href: '#contact', section: 'contact' },
+];
+
+const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+
+      if (window.scrollY < 300) {
+        setActiveSection('');
+        return;
+      }
+
+      const sections = ['contact', 'projects', 'skills', 'experience', 'about'];
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 200) {
+            if (id === 'skills') {
+              setActiveSection('experience');
+            } else {
+              setActiveSection(id);
+            }
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleLogoClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setActiveSection('');
+  };
+
+  return (
+    <motion.nav
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.2 }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? 'bg-[hsl(20,10%,4%)]/80 backdrop-blur-md border-b border-white/[0.04]'
+          : 'bg-transparent'
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6 md:px-10 flex items-center justify-between h-16">
+        <a
+          href="#"
+          onClick={handleLogoClick}
+          className="flex items-center gap-3 group"
+        >
+          <div className="w-9 h-9 rounded-full border border-white/[0.12] flex items-center justify-center text-[hsl(var(--color-text))] text-xs font-medium tracking-wider group-hover:border-[hsl(var(--color-accent))]/40 transition-colors duration-300">
+            NS
+          </div>
+        </a>
+
+        <div className="hidden md:flex items-center gap-7">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.section;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`font-mono text-[11px] tracking-[1.5px] uppercase transition-colors duration-300 ${
+                  isActive
+                    ? 'text-[hsl(var(--color-accent))]'
+                    : 'text-[hsl(var(--color-text-secondary))] hover:text-[hsl(var(--color-text))]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <a
+            href={RESUME_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[11px] tracking-[1.5px] uppercase text-[hsl(var(--color-taupe))] hover:text-[hsl(var(--color-accent))] transition-colors duration-300 pl-4 border-l border-white/[0.06]"
+          >
+            Resume
+          </a>
+        </div>
+
+        <button
+          className="md:hidden p-2 text-[hsl(var(--color-text-secondary))]"
+          aria-label="Menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <line x1="3" y1="6" x2="17" y2="6" />
+            <line x1="3" y1="14" x2="17" y2="14" />
+          </svg>
+        </button>
+      </div>
+    </motion.nav>
+  );
+};
+
+export default Navbar;

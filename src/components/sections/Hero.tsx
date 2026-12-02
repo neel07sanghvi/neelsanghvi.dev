@@ -1,149 +1,216 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import FloatingParticles from '@/components/ui/FloatingParticles';
 
-const Hero = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
-  const [isNameVisible, setIsNameVisible] = useState(false);
-  const [isSubtitleVisible, setIsSubtitleVisible] = useState(false);
-  const [isTaglineVisible, setIsTaglineVisible] = useState(false);
+const PipelineGraphic = () => {
+  const nodes = [
+    { label: 'Ingest', x: 20, y: 15 },
+    { label: 'Chunk', x: 60, y: 8 },
+    { label: 'Embed', x: 85, y: 22 },
+    { label: 'Retrieve', x: 45, y: 40 },
+    { label: 'Rank', x: 78, y: 50 },
+    { label: 'Agent', x: 30, y: 60 },
+    { label: 'Eval', x: 65, y: 72 },
+    { label: 'Deploy', x: 88, y: 80 },
+  ];
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth) * 100,
-        y: (e.clientY / window.innerHeight) * 100,
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  // Staggered reveal animation
-  useEffect(() => {
-    const timer1 = setTimeout(() => setIsNameVisible(true), 300);
-    const timer2 = setTimeout(() => setIsSubtitleVisible(true), 1000);
-    const timer3 = setTimeout(() => setIsTaglineVisible(true), 1700);
-
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-    };
-  }, []);
+  const connections = [
+    [0, 1], [1, 2], [1, 3], [2, 4], [3, 4], [3, 5], [4, 6], [5, 6], [6, 7],
+  ];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-section-hero">
-      {/* Floating particles background */}
-      <FloatingParticles count={60} mousePosition={mousePosition} />
+    <div className="relative w-full h-full min-h-[320px]">
+      <svg
+        viewBox="0 0 100 90"
+        className="w-full h-full"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        {/* Connection lines */}
+        {connections.map(([from, to], i) => (
+          <motion.line
+            key={`line-${i}`}
+            x1={nodes[from].x}
+            y1={nodes[from].y}
+            x2={nodes[to].x}
+            y2={nodes[to].y}
+            stroke="hsl(var(--color-border-hover))"
+            strokeWidth="0.3"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 1.6 + i * 0.1 }}
+          />
+        ))}
 
-      {/* Gradient overlays for depth */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-hero/80 pointer-events-none" />
-      <div
-        className="absolute inset-0 opacity-30 pointer-events-none"
-        style={{
-          background: `radial-gradient(circle at ${mousePosition.x}% ${mousePosition.y}%, hsl(var(--accent-blue) / 0.1) 0%, transparent 50%)`,
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        {/* Role label */}
-        <div className="overflow-hidden mb-4">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isNameVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="text-sm md:text-base font-medium uppercase tracking-[0.3em] text-muted-foreground mb-6"
+        {/* Nodes */}
+        {nodes.map((node, i) => (
+          <motion.g
+            key={node.label}
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 1.8 + i * 0.1 }}
           >
-            Software Engineer
-          </motion.p>
-        </div>
+            {/* Dot */}
+            <circle
+              cx={node.x}
+              cy={node.y}
+              r="1.2"
+              fill={i === 0 || i === nodes.length - 1
+                ? 'hsl(var(--color-accent))'
+                : 'hsl(var(--color-taupe) / 0.4)'}
+            />
+            {/* Outer ring for first and last */}
+            {(i === 0 || i === nodes.length - 1) && (
+              <motion.circle
+                cx={node.x}
+                cy={node.y}
+                r="2.5"
+                stroke="hsl(var(--color-accent) / 0.3)"
+                strokeWidth="0.3"
+                fill="none"
+                animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.2, 0.5] }}
+                transition={{ duration: 3, repeat: Infinity, delay: i * 0.5 }}
+              />
+            )}
+            {/* Label */}
+            <text
+              x={node.x}
+              y={node.y - 3}
+              textAnchor="middle"
+              fill="hsl(var(--color-text-muted) / 0.5)"
+              fontSize="2.5"
+              fontFamily="var(--font-mono)"
+            >
+              {node.label}
+            </text>
+          </motion.g>
+        ))}
+      </svg>
+    </div>
+  );
+};
 
-        <div className="overflow-hidden">
-          <motion.h1
-            initial={{ opacity: 0, y: 100 }}
-            animate={isNameVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold tracking-tight text-foreground mb-6"
-          >
-            <span className="relative inline-block">
-              Neel Sanghvi
-              {/* Subtle glow on hover */}
-              <motion.span
-                className="absolute inset-0 text-5xl md:text-7xl lg:text-8xl font-heading font-bold tracking-tight blur-2xl opacity-0 text-accent-blue"
-                whileHover={{ opacity: 0.4 }}
-                transition={{ duration: 0.3 }}
+const Hero = () => {
+  return (
+    <section className="relative min-h-screen flex items-center">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 w-full pt-24">
+        <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
+          {/* Left — text content */}
+          <div>
+            {/* Status line */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="flex items-center gap-2 font-mono text-[11px] text-[hsl(var(--color-text-secondary))] tracking-[2px] uppercase mb-8"
+            >
+              <span className="w-[6px] h-[6px] rounded-full bg-online inline-block" />
+              Currently at Instead
+            </motion.div>
+
+            {/* Name */}
+            <div className="overflow-hidden mb-1">
+              <motion.div
+                initial={{ y: 100 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
               >
-                Neel Sanghvi
-              </motion.span>
-            </span>
-          </motion.h1>
+                <h1 className="text-[clamp(3rem,8vw,6rem)] font-heading font-bold text-[hsl(var(--color-text))] leading-[0.95] tracking-tight">
+                  Neel
+                </h1>
+              </motion.div>
+            </div>
+            <div className="overflow-hidden mb-6">
+              <motion.div
+                initial={{ y: 100 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <h1 className="text-[clamp(3rem,8vw,6rem)] font-heading font-bold text-[hsl(var(--color-text))] leading-[0.95] tracking-tight">
+                  Sanghvi
+                </h1>
+              </motion.div>
+            </div>
+
+            {/* Title — serif/sans mix */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.9 }}
+              className="text-xl md:text-2xl mb-6"
+            >
+              <span className="font-serif italic text-clay">AI Systems</span>
+              <span className="font-heading font-medium text-[hsl(var(--color-text))]">{' '}Engineer</span>
+            </motion.div>
+
+            {/* Accent line */}
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.6, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
+              className="accent-line origin-left mb-6"
+            />
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 1.2 }}
+              className="text-[15px] text-[hsl(var(--color-text-secondary))] leading-relaxed max-w-lg mb-10"
+            >
+              I build the production infrastructure behind intelligent systems — LLM
+              eval platforms, retrieval pipelines, multi-agent orchestration.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 1.4 }}
+              className="flex gap-3"
+            >
+              <a
+                href="#experience"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/[0.1] text-[hsl(var(--color-text))] text-[13px] font-medium hover:border-white/[0.2] hover:bg-white/[0.03] transition-all duration-300"
+              >
+                View work
+                <span className="text-[11px]">↓</span>
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-clay text-[hsl(var(--color-bg))] text-[13px] font-medium hover:bg-clay-hover transition-all duration-300"
+              >
+                Get in touch
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right — abstract pipeline graphic */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.5 }}
+            className="hidden md:block"
+          >
+            <PipelineGraphic />
+          </motion.div>
         </div>
 
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={isSubtitleVisible ? { opacity: 1 } : {}}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto mb-8"
-        >
-          Building scalable systems, AI-driven pipelines, and production infrastructure
-        </motion.p>
-
-        {/* CTA buttons */}
+        {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={isTaglineVisible ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8 }}
-          className="flex flex-col items-center gap-8"
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.5, duration: 0.8 }}
+          className="absolute bottom-10 left-6 md:left-10"
         >
-          <div className="flex gap-4">
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-6 py-3 rounded-full border border-border/50 text-foreground font-medium text-sm
-                         transition-all duration-300 hover:border-accent-blue/50 hover:bg-accent-blue/5"
-            >
-              View Projects
-            </motion.a>
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-6 py-3 rounded-full bg-accent-blue text-primary-foreground font-medium text-sm
-                         transition-all duration-300 hover:bg-accent-blue/90"
-            >
-              Get in Touch
-            </motion.a>
-          </div>
+          <motion.div
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="font-mono text-[10px] text-[hsl(var(--color-text-muted))]/40 tracking-[2px] uppercase flex items-center gap-2"
+          >
+            Scroll
+            <span className="inline-block w-px h-4 bg-gradient-to-b from-[hsl(var(--color-text-secondary))]/30 to-transparent" />
+          </motion.div>
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-2"
-        >
-          <span className="text-xs uppercase tracking-widest text-muted-foreground">Scroll</span>
-          <div className="w-5 h-8 rounded-full border-2 border-muted-foreground/30 flex justify-center pt-2">
-            <motion.div
-              animate={{ opacity: [1, 0], y: [0, 8] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              className="w-1 h-2 rounded-full bg-muted-foreground/50"
-            />
-          </div>
-        </motion.div>
-      </motion.div>
     </section>
   );
 };
