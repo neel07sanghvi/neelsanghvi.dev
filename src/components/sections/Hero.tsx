@@ -40,7 +40,7 @@ const Hero = () => {
 
       {/* Gradient overlays for depth */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-hero/80 pointer-events-none" />
-      <div 
+      <div
         className="absolute inset-0 opacity-30 pointer-events-none"
         style={{
           background: `radial-gradient(circle at ${mousePosition.x}% ${mousePosition.y}%, hsl(var(--accent-blue) / 0.1) 0%, transparent 50%)`,
@@ -49,7 +49,7 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        {/* Name with typewriter effect */}
+        {/* Role label */}
         <div className="overflow-hidden mb-4">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -57,7 +57,7 @@ const Hero = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="text-sm md:text-base font-medium uppercase tracking-[0.3em] text-muted-foreground mb-6"
           >
-            Full Stack Developer
+            Software Engineer
           </motion.p>
         </div>
 
@@ -89,10 +89,10 @@ const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto mb-8"
         >
-          Building modern web experiences with clean code and creativity
+          Building scalable systems, AI-driven pipelines, and production infrastructure
         </motion.p>
 
-        {/* Tagline / CTA hint */}
+        {/* CTA buttons */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={isTaglineVisible ? { opacity: 1 } : {}}
@@ -104,7 +104,7 @@ const Hero = () => {
               href="#projects"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
-              className="px-6 py-3 rounded-full border border-border/50 text-foreground font-medium text-sm 
+              className="px-6 py-3 rounded-full border border-border/50 text-foreground font-medium text-sm
                          transition-all duration-300 hover:border-accent-blue/50 hover:bg-accent-blue/5"
             >
               View Projects
@@ -113,7 +113,7 @@ const Hero = () => {
               href="#contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
-              className="px-6 py-3 rounded-full bg-accent-blue text-primary-foreground font-medium text-sm 
+              className="px-6 py-3 rounded-full bg-accent-blue text-primary-foreground font-medium text-sm
                          transition-all duration-300 hover:bg-accent-blue/90"
             >
               Get in Touch

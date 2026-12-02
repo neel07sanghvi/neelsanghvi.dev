@@ -6,24 +6,29 @@ import TextReveal from '@/components/ui/TextReveal';
 const stats = [
   { end: 3, suffix: '+', label: 'Years Experience' },
   { end: 500, suffix: '+', label: 'LeetCode Problems' },
-  { end: 2020, suffix: '', label: 'ICPC Regionalist' },
+  { end: 9.11, suffix: '', label: 'CGPA (B.Tech)' },
 ];
 
 const achievements = [
-  { 
-    title: 'Frontend Developer Certificate', 
+  {
+    title: '1st Place – ACM ICPC (University Level)',
+    source: 'Advanced to Regional Finals',
+    url: 'https://leetcode.com/neel___07/'
+  },
+  {
+    title: 'Why C++ is Best for Competitive Programming?',
+    source: 'GeeksforGeeks – Published Article',
+    url: 'https://www.geeksforgeeks.org/cpp/why-cpp-is-best-for-competitive-programming/'
+  },
+  {
+    title: 'Frontend Developer Certificate',
     source: 'HackerRank',
     url: 'https://www.hackerrank.com/certificates/f4cd71c80533'
   },
-  { 
-    title: 'Problem Solving Intermediate', 
+  {
+    title: 'Problem Solving Intermediate',
     source: 'HackerRank',
     url: 'https://www.hackerrank.com/certificates/8efc8c0c075b'
-  },
-  { 
-    title: 'Why C++ is Best for Competitive Programming?', 
-    source: 'GeeksforGeeks Article',
-    url: 'https://www.geeksforgeeks.org/cpp/why-cpp-is-best-for-competitive-programming/'
   },
 ];
 
@@ -42,15 +47,15 @@ const About = () => {
       <div className="relative z-10 max-w-6xl mx-auto px-6">
         {/* Section header */}
         <TextReveal className="mb-16">
-          <motion.span 
+          <motion.span
             className="text-accent-blue text-sm font-medium uppercase tracking-[0.3em] mb-4 block"
           >
             About Me
           </motion.span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground">
-            The Developer Behind
+            The Engineer Behind
             <br />
-            <span className="text-muted-foreground">The Code</span>
+            <span className="text-muted-foreground">The Systems</span>
           </h2>
         </TextReveal>
 
@@ -60,25 +65,27 @@ const About = () => {
           <div className="space-y-6">
             <TextReveal delay={0.1}>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I'm a <span className="text-foreground font-medium">Full Stack Developer</span> with 3+ years of experience building 
-                modern web and mobile applications. I specialize in React, Next.js, 
-                Node.js, and cloud technologies.
+                I'm a <span className="text-foreground font-medium">Software Engineer</span> with 3+ years of experience
+                building production systems in Golang, Python, and TypeScript. I work across the stack — from
+                multi-agent AI pipelines and RAG retrieval systems to distributed ingestion
+                infrastructure and cloud-native backends.
               </p>
             </TextReveal>
 
             <TextReveal delay={0.2}>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                With a B.Tech in Information Technology from Gujarat Technological 
-                University <span className="text-accent-blue">(CGPA: 9.11)</span>, I've built everything from enterprise analytics 
-                dashboards to real-time tracking systems and LLM-powered automation.
+                Currently at <span className="text-accent-blue">Instead</span>, I build LLM evaluation platforms,
+                Temporal-orchestrated data pipelines processing 3M+ documents, and hybrid search systems
+                that hold sub-800ms p50 latency. Previously shipped full-stack products at 6thStreet and Neomenta
+                across e-commerce, real-time collaboration, and enterprise automation.
               </p>
             </TextReveal>
 
             <TextReveal delay={0.3}>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I love solving complex problems and creating efficient, scalable 
-                solutions. When I'm not coding, I'm competing in programming contests 
-                or mentoring others in DSA.
+                B.Tech in Information Technology from Gujarat Technological
+                University <span className="text-accent-blue">(CGPA: 9.11)</span>. Secured 1st place in ACM ICPC
+                at university level and advanced to Regional Finals. I love hard problems — 500+ solved on LeetCode.
               </p>
             </TextReveal>
 
@@ -114,9 +121,9 @@ const About = () => {
             <TextReveal delay={0.5}>
               <div className="space-y-3">
                 <h3 className="text-sm font-medium uppercase tracking-[0.2em] text-accent-blue mb-4">
-                  Certifications & Publications
+                  Achievements & Publications
                 </h3>
-                {achievements.map((item, index) => (
+                {achievements.map((item) => (
                   <motion.a
                     key={item.title}
                     href={item.url}

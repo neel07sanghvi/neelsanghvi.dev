@@ -9,13 +9,14 @@ export const SOCIAL_LINKS = {
   STOPSTALK: 'https://www.stopstalk.com/user/profile/neel___07',
 };
 
-// Resume link
+// Resume link - update this to your latest resume PDF
 export const RESUME_LINK = 'https://drive.google.com/file/d/1yWs1SJc_3a6E9kYUqDouXPafSU3l66xw/view';
 
 // Contact info
 export const CONTACT_INFO = {
   email: 'neel07sanghvi@gmail.com',
   phone: '+91 8000189198',
+  location: 'Bengaluru, India',
   linkedinHandle: 'neel-sanghvi-f07',
   githubHandle: 'neel07sanghvi',
 };

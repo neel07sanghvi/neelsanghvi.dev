@@ -6,44 +6,43 @@ import ExperienceCard from '@/components/ui/ExperienceCard';
 
 const experiences = [
   {
-    company: "6thstreet",
+    company: "Instead",
+    role: "Software Engineer",
+    period: "03/2026 – Present",
+    location: "Bengaluru, India",
+    tech: ["Golang", "Python", "PostgreSQL", "MongoDB", "AWS", "Temporal"],
+    highlights: [
+      "Built an LLM evaluation platform that runs the tax agent on isolated, production-shaped stacks against synthetic client documents, scoring field-level transcription accuracy (95%) and bottom-line results with a deterministic tax engine plus an LLM-as-judge panel",
+      "Architected a Temporal-orchestrated ingestion pipeline that discovers, deduplicates, chunks, and embeds 3M+ documents from 138 government tax sources via Firecrawl into MongoDB",
+      "Redesigned the RAG retrieval pipeline with hybrid BM25 + vector search and Reciprocal Rank Fusion re-ranking, with an embedding cache holding sub-800ms p50 latency",
+      "Implemented a plan-tier quota system (trial, pro, enterprise) using live MongoDB counts and period-windowed counters, with over-limit uploads retained in S3 for retry",
+      "Architected a multi-agent tax planning system in Golang that automates citation-backed analysis of tax returns, cutting manual research time by 75% and reaching 98% accuracy",
+      "Migrated OCR from page-by-page vision-LLM processing to Reducto with retries, Temporal batch pipelines, and unconditional fallback to Textract/LLM; added per-parse cost tracking and a runtime kill switch",
+      "Designed a persistent memory system on vector storage and PostgreSQL that retains user context across conversations, improving personalization and continuity"
+    ]
+  },
+  {
+    company: "6thStreet",
     role: "Software Engineer",
     period: "10/2025 – 02/2026",
     location: "Bengaluru, India",
-    tech: ["ReactJs", "TypeScript", "Typesense", "React Native"],
+    tech: ["Typesense", "Algolia", "Node.js", "React", "React Native"],
     highlights: [
-      "Migrated product search infrastructure from Algolia SDK to Typesense, re-architecting query pipelines and index configurations for reduced latency across high-traffic catalog pages",
-      "Delivered core e-commerce flows including Product Listing, Product Detail Pages, and authentication with session management, while extending feature parity to mobile by refactoring multiple UI screens in React Native"
+      "Spearheaded migration of product search infrastructure from Algolia to Typesense, re-architecting index configurations and query pipelines to reduce search latency across high-traffic catalog pages",
+      "Shipped Product Listing, Product Detail, and session-based authentication flows for web and extended full feature parity to mobile via React Native"
     ]
   },
   {
-    company: "Neomenta Ltd.",
+    company: "Neomenta",
     role: "Full Stack Engineer",
     period: "02/2023 – 03/2025",
     location: "Ahmedabad, India",
-    tech: ["ReactJs", "TypeScript", "Redux", "MUI", "AWS", "LLMs", "MMKV", "SQLite", "React Native", "NextJs"],
+    tech: ["Node.js", "AWS", "TypeScript", "LLMs", "React", "React Native"],
     highlights: [
-      "Architected a modular UI component library and Template Store, reducing manual effort by 50%",
-      "Engineered responsive web apps with ReactJs, NextJs, TypeScript, Redux, and Material-UI",
-      "Implemented WebSocket Pub/Sub for real-time messaging and collaborative editing with conflict resolution",
-      "Built real-time tracking system with Google Maps API and analytics dashboard with React ChartJS",
-      "Optimized React Native app with MMKV storage and SQLite for offline chat functionality",
-      "Enhanced UI performance with code splitting and lazy loading, achieving 70% faster execution times",
-      "Constructed LLM-based ticket categorization using Amazon Bedrock, Lambda, and S3 for 300+ monthly tickets",
-      "Delivered 99% classification accuracy, saving 10+ engineer hours/month with self-improving feedback loop",
-      "Integrated AWS SES for automated requests and CloudWatch for data quality metrics"
-    ]
-  },
-  {
-    company: "ShopBonanza",
-    role: "Frontend Developer Intern",
-    period: "05/2022 – 07/2022",
-    location: "Remote, India",
-    tech: ["NextJs", "Tailwind CSS", "NextAuth"],
-    highlights: [
-      "Designed a fully responsive e-commerce landing page with NextJs and Tailwind CSS using mobile-first approach",
-      "Implemented secure authentication with NextAuth and shopping cart system using React Context API",
-      "Optimized website performance, achieving 30% improvement in SEO scores"
+      "Delivered an LLM-based ticket triage system using Amazon Bedrock (Claude Sonnet), AWS Lambda, and S3 to automate classification of 300+ monthly support tickets; achieved 99% accuracy via a self-improving feedback loop, saving 600 minutes/month",
+      "Configured AWS SES for transactional email automation and CloudWatch dashboards for data quality observability, reducing ticket input errors and enabling proactive alerting",
+      "Engineered a WebSocket Pub/Sub system for real-time collaborative editing with conflict resolution, preventing data loss across concurrent multi-user sessions",
+      "Created a real-time field-sales tracking service using Google Maps API with live location streaming, backed by an analytics dashboard surfacing performance metrics for stakeholders"
     ]
   }
 ];
@@ -92,7 +91,7 @@ const Experience = () => {
 
           <TextReveal delay={0.2}>
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              A path of growth, learning, and impactful contributions
+              From full-stack products to distributed AI systems
             </p>
           </TextReveal>
         </div>
