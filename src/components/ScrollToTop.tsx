@@ -5,25 +5,48 @@ const ScrollToTop = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    // Force scroll reset on every route change
-    // Multiple methods to beat Lenis/smooth scroll libraries
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    // Nuclear option: destroy Lenis if it exists, force scroll to top
+    // Lenis stores its instance on the html element or globally
+    const html = document.documentElement;
+    const body = document.body;
 
-    // Also try after a frame in case Lenis restores position
+    // Remove lenis classes that might interfere
+    html.classList.remove('lenis', 'lenis-smooth');
+    html.style.scrollBehavior = 'auto';
+    body.style.scrollBehavior = 'auto';
+
+    // Force both scroll containers to top
+    html.scrollTop = 0;
+    body.scrollTop = 0;
+    window.scrollTo(0, 0);
+
+    // Do it again after a frame (Lenis might restore position)
     requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
+      html.scrollTop = 0;
+      body.scrollTop = 0;
+      window.scrollTo(0, 0);
     });
 
-    // And once more after a small delay as a last resort
-    const timer = setTimeout(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    // And once more after a delay
+    const t1 = setTimeout(() => {
+      html.scrollTop = 0;
+      body.scrollTop = 0;
+      window.scrollTo(0, 0);
     }, 50);
 
-    return () => clearTimeout(timer);
+    const t2 = setTimeout(() => {
+      html.scrollTop = 0;
+      body.scrollTop = 0;
+      window.scrollTo(0, 0);
+      // Restore smooth behavior after we're sure we're at top
+      html.style.scrollBehavior = '';
+      body.style.scrollBehavior = '';
+    }, 150);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, [pathname]);
 
   return null;
