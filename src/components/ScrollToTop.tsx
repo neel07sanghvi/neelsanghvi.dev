@@ -1,53 +1,36 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+/**
+ * On every route change: if the URL has a hash (e.g. /#experience), jump to
+ * that section; otherwise start the new page at the top.
+ */
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
-  useEffect(() => {
-    // Nuclear option: destroy Lenis if it exists, force scroll to top
-    // Lenis stores its instance on the html element or globally
+  useLayoutEffect(() => {
     const html = document.documentElement;
-    const body = document.body;
-
-    // Remove lenis classes that might interfere
-    html.classList.remove('lenis', 'lenis-smooth');
+    // Jump instantly, without CSS smooth-scroll or Lenis easing
     html.style.scrollBehavior = 'auto';
-    body.style.scrollBehavior = 'auto';
 
-    // Force both scroll containers to top
-    html.scrollTop = 0;
-    body.scrollTop = 0;
-    window.scrollTo(0, 0);
+    const jump = () => {
+      const target = hash ? document.getElementById(hash.slice(1)) : null;
+      if (target) {
+        target.scrollIntoView({ block: 'start' });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    };
 
-    // Do it again after a frame (Lenis might restore position)
-    requestAnimationFrame(() => {
-      html.scrollTop = 0;
-      body.scrollTop = 0;
-      window.scrollTo(0, 0);
+    jump();
+    // Run again after the next frame in case layout (fonts, lazy content) shifted
+    const raf = requestAnimationFrame(() => {
+      jump();
+      html.style.scrollBehavior = '';
     });
 
-    // And once more after a delay
-    const t1 = setTimeout(() => {
-      html.scrollTop = 0;
-      body.scrollTop = 0;
-      window.scrollTo(0, 0);
-    }, 50);
-
-    const t2 = setTimeout(() => {
-      html.scrollTop = 0;
-      body.scrollTop = 0;
-      window.scrollTo(0, 0);
-      // Restore smooth behavior after we're sure we're at top
-      html.style.scrollBehavior = '';
-      body.style.scrollBehavior = '';
-    }, 150);
-
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
-  }, [pathname]);
+    return () => cancelAnimationFrame(raf);
+  }, [pathname, hash]);
 
   return null;
 };

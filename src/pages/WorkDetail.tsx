@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
+import { usePageMeta } from '@/hooks/use-page-meta';
 
 interface WorkEntry {
   company: string;
@@ -67,6 +68,11 @@ const WorkDetail = () => {
   const navigate = useNavigate();
   const work = slug ? workData[slug] : null;
 
+  usePageMeta(
+    work ? `${work.company} — ${work.role} | Neel Sanghvi` : 'Not found | Neel Sanghvi',
+    work?.summary
+  );
+
   // Force scroll to top BEFORE paint — useLayoutEffect runs synchronously
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -87,7 +93,7 @@ const WorkDetail = () => {
 
   const handleBackToExperience = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigate('/', { state: { scrollTo: 'experience' } });
+    navigate('/#experience');
   };
 
   if (!work) {
@@ -185,7 +191,7 @@ const WorkDetail = () => {
                 }}
                 className="flex gap-4"
               >
-                <span className="font-mono text-[12px] text-clay/50 pt-1 shrink-0">
+                <span className="font-mono text-[12px] text-clay/80 pt-1 shrink-0">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <p className="text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed">

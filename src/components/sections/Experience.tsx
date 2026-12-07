@@ -96,7 +96,7 @@ const Experience = () => {
   const headerInView = useInView(headerRef, { once: true, margin: '-60px' });
 
   return (
-    <section id="experience" className="py-24 md:py-32">
+    <section id="experience" className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <motion.div
           ref={headerRef}
