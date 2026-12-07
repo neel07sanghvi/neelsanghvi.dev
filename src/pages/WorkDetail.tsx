@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/use-page-meta';
+import CaseStudyLinks from '@/components/case-study/CaseStudyLinks';
 
 interface WorkEntry {
   company: string;
@@ -168,6 +169,17 @@ const WorkDetail = () => {
         >
           {work.summary}
         </motion.p>
+
+        {slug === 'instead' && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-14"
+          >
+            <CaseStudyLinks heading="Deep dives" />
+          </motion.div>
+        )}
 
         {/* Highlights */}
         <motion.div
