@@ -89,9 +89,17 @@ const PipelineGraphic = () => {
   );
 };
 
+// Headline results from current work — shown above the fold
+const proofPoints = [
+  { value: '3M+', label: 'docs indexed' },
+  { value: '138', label: 'gov. tax sources' },
+  { value: '<800ms', label: 'p50 retrieval' },
+  { value: '98%', label: 'cited accuracy' },
+];
+
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center">
+    <section className="relative min-h-screen flex items-center pb-16 md:pb-0">
       <div className="max-w-6xl mx-auto px-6 md:px-10 w-full pt-24">
         <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
           {/* Left — text content */}
@@ -155,17 +163,36 @@ const Hero = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 1.2 }}
-              className="text-[15px] text-[hsl(var(--color-text-secondary))] leading-relaxed max-w-lg mb-10"
+              className="text-[15px] text-[hsl(var(--color-text-secondary))] leading-relaxed max-w-lg mb-8"
             >
               I build the production infrastructure behind intelligent systems — LLM
               eval platforms, retrieval pipelines, multi-agent orchestration.
             </motion.p>
 
+            {/* Proof points */}
+            <motion.dl
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 1.3 }}
+              className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 max-w-lg mb-10 pt-6 border-t border-white/[0.06]"
+            >
+              {proofPoints.map((point) => (
+                <div key={point.label} className="flex flex-col-reverse">
+                  <dt className="font-mono text-[11px] text-[hsl(var(--color-text-muted))] tracking-wide mt-1">
+                    {point.label}
+                  </dt>
+                  <dd className="text-xl md:text-2xl font-heading font-bold text-[hsl(var(--color-text))] tracking-tight">
+                    {point.value}
+                  </dd>
+                </div>
+              ))}
+            </motion.dl>
+
             {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.4 }}
+              transition={{ duration: 0.6, delay: 1.45 }}
               className="flex gap-3"
             >
               <a
@@ -200,7 +227,7 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.5, duration: 0.8 }}
-          className="absolute bottom-10 left-6 md:left-10"
+          className="hidden md:block absolute bottom-10 left-10"
         >
           <motion.div
             animate={{ y: [0, 6, 0] }}
