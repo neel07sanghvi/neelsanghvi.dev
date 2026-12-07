@@ -93,7 +93,7 @@ const WorkDetail = () => {
 
   const handleBackToExperience = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigate('/', { state: { scrollTo: 'experience' } });
+    navigate('/#experience');
   };
 
   if (!work) {
