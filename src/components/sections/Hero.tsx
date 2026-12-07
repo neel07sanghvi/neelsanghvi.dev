@@ -19,6 +19,7 @@ const PipelineGraphic = () => {
   return (
     <div className="relative w-full h-full min-h-[320px]">
       <svg
+        aria-hidden="true"
         viewBox="0 0 100 90"
         className="w-full h-full"
         fill="none"
@@ -75,8 +76,8 @@ const PipelineGraphic = () => {
               x={node.x}
               y={node.y - 3}
               textAnchor="middle"
-              fill="hsl(var(--color-text-muted) / 0.5)"
-              fontSize="2.5"
+              fill="hsl(var(--color-text-muted))"
+              fontSize="2.8"
               fontFamily="var(--font-mono)"
             >
               {node.label}
@@ -107,28 +108,28 @@ const Hero = () => {
             </motion.div>
 
             {/* Name */}
-            <div className="overflow-hidden mb-1">
-              <motion.div
-                initial={{ y: 100 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <h1 className="text-[clamp(3rem,8vw,6rem)] font-heading font-bold text-[hsl(var(--color-text))] leading-[0.95] tracking-tight">
+            <h1 className="text-[clamp(3rem,8vw,6rem)] font-heading font-bold text-[hsl(var(--color-text))] leading-[0.95] tracking-tight mb-6">
+              <span className="block overflow-hidden mb-1">
+                <motion.span
+                  className="block"
+                  initial={{ y: 100 }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                >
                   Neel
-                </h1>
-              </motion.div>
-            </div>
-            <div className="overflow-hidden mb-6">
-              <motion.div
-                initial={{ y: 100 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <h1 className="text-[clamp(3rem,8vw,6rem)] font-heading font-bold text-[hsl(var(--color-text))] leading-[0.95] tracking-tight">
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block"
+                  initial={{ y: 100 }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                >
                   Sanghvi
-                </h1>
-              </motion.div>
-            </div>
+                </motion.span>
+              </span>
+            </h1>
 
             {/* Title — serif/sans mix */}
             <motion.div
@@ -204,7 +205,7 @@ const Hero = () => {
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="font-mono text-[10px] text-[hsl(var(--color-text-muted))]/40 tracking-[2px] uppercase flex items-center gap-2"
+            className="font-mono text-[10px] text-[hsl(var(--color-text-muted))] tracking-[2px] uppercase flex items-center gap-2"
           >
             Scroll
             <span className="inline-block w-px h-4 bg-gradient-to-b from-[hsl(var(--color-text-secondary))]/30 to-transparent" />

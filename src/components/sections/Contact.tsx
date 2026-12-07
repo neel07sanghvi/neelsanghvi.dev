@@ -15,11 +15,14 @@ const contactSchema = z.object({
 });
 
 const links = [
-  { label: CONTACT_INFO.email, href: SOCIAL_LINKS.EMAIL },
-  { label: 'GitHub', href: SOCIAL_LINKS.GITHUB },
-  { label: 'LinkedIn', href: SOCIAL_LINKS.LINKEDIN },
-  { label: 'LeetCode', href: SOCIAL_LINKS.LEETCODE },
+  { label: CONTACT_INFO.email, href: SOCIAL_LINKS.EMAIL, external: false },
+  { label: 'GitHub', href: SOCIAL_LINKS.GITHUB, external: true },
+  { label: 'LinkedIn', href: SOCIAL_LINKS.LINKEDIN, external: true },
+  { label: 'LeetCode', href: SOCIAL_LINKS.LEETCODE, external: true },
 ];
+
+const inputClass =
+  'w-full bg-transparent border-b border-white/[0.08] focus:border-clay/60 outline-none py-3 text-[14px] text-[hsl(var(--color-text))] placeholder:text-[hsl(var(--color-text-muted))] transition-colors duration-300';
 
 const Contact = () => {
   const { toast } = useToast();
@@ -70,7 +73,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32">
+    <section id="contact" className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <motion.div
           ref={headerRef}
@@ -111,8 +114,7 @@ const Contact = () => {
               <a
                 key={link.label}
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="block text-[14px] text-taupe hover:text-clay underline underline-offset-4 decoration-white/[0.1] hover:decoration-clay/40 transition-all duration-300"
               >
                 {link.label}
@@ -128,6 +130,8 @@ const Contact = () => {
           {/* Contact form */}
           <motion.form
             onSubmit={handleSubmit}
+            noValidate
+            aria-label="Contact form"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -135,34 +139,51 @@ const Contact = () => {
             className="space-y-4"
           >
             <div>
+              <label htmlFor="contact-name" className="sr-only">Name</label>
               <input
+                id="contact-name"
+                name="name"
                 type="text"
+                autoComplete="name"
                 placeholder="Name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full bg-transparent border-b border-white/[0.08] focus:border-clay/40 outline-none py-3 text-[14px] text-[hsl(var(--color-text))] placeholder:text-[hsl(var(--color-text-muted))] transition-colors duration-300"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                className={inputClass}
               />
-              {errors.name && <p className="text-[12px] text-red-400 mt-1">{errors.name}</p>}
+              {errors.name && <p id="contact-name-error" className="text-[12px] text-red-400 mt-1">{errors.name}</p>}
             </div>
             <div>
+              <label htmlFor="contact-email" className="sr-only">Email</label>
               <input
+                id="contact-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 placeholder="Email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-transparent border-b border-white/[0.08] focus:border-clay/40 outline-none py-3 text-[14px] text-[hsl(var(--color-text))] placeholder:text-[hsl(var(--color-text-muted))] transition-colors duration-300"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                className={inputClass}
               />
-              {errors.email && <p className="text-[12px] text-red-400 mt-1">{errors.email}</p>}
+              {errors.email && <p id="contact-email-error" className="text-[12px] text-red-400 mt-1">{errors.email}</p>}
             </div>
             <div>
+              <label htmlFor="contact-message" className="sr-only">Message</label>
               <textarea
+                id="contact-message"
+                name="message"
                 placeholder="Message"
                 rows={4}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full bg-transparent border-b border-white/[0.08] focus:border-clay/40 outline-none py-3 text-[14px] text-[hsl(var(--color-text))] placeholder:text-[hsl(var(--color-text-muted))] transition-colors duration-300 resize-none"
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                className={`${inputClass} resize-none`}
               />
-              {errors.message && <p className="text-[12px] text-red-400 mt-1">{errors.message}</p>}
+              {errors.message && <p id="contact-message-error" className="text-[12px] text-red-400 mt-1">{errors.message}</p>}
             </div>
             <button
               type="submit"
@@ -177,7 +198,7 @@ const Contact = () => {
 
         {/* Footer */}
         <div className="hairline mt-20 mb-8" />
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 font-mono text-[11px] text-[hsl(var(--color-text-muted))]/40">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 font-mono text-[11px] text-[hsl(var(--color-text-muted))]">
           <span>© 2026 Neel Sanghvi</span>
           <span>Bengaluru, India</span>
         </div>

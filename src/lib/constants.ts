@@ -9,8 +9,8 @@ export const SOCIAL_LINKS = {
   STOPSTALK: 'https://www.stopstalk.com/user/profile/neel___07',
 };
 
-// Resume link - update this to your latest resume PDF
-export const RESUME_LINK = 'https://drive.google.com/file/d/1yWs1SJc_3a6E9kYUqDouXPafSU3l66xw/view';
+// Resume — served from /public. To update, replace public/resume.pdf with the new PDF.
+export const RESUME_LINK = '/resume.pdf';
 
 // Contact info
 export const CONTACT_INFO = {

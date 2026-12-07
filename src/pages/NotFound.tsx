@@ -1,21 +1,26 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from 'react-router-dom';
+import { usePageMeta } from '@/hooks/use-page-meta';
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
+  usePageMeta('Page not found | Neel Sanghvi');
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
+    <div className="min-h-screen flex items-center justify-center px-6">
+      <div className="noise-overlay" />
       <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
+        <p className="section-number mb-4">404</p>
+        <h1 className="text-4xl md:text-5xl font-heading font-bold text-[hsl(var(--color-text))] mb-4">
+          Page not found
+        </h1>
+        <p className="text-[15px] text-[hsl(var(--color-text-secondary))] mb-8">
+          The page you're looking for doesn't exist or has moved.
+        </p>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-clay text-[hsl(var(--color-bg))] text-[13px] font-medium hover:bg-clay-hover transition-all duration-300"
+        >
+          Back home
+        </Link>
       </div>
     </div>
   );

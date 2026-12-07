@@ -1,5 +1,5 @@
 import { motion, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const stats = [
   { value: '3+', label: 'Years building production systems' },
@@ -34,7 +34,7 @@ const achievements = [
   {
     title: '1st Place — ACM ICPC (University)',
     subtitle: 'Advanced to Regional Finals',
-    url: 'https://leetcode.com/neel___07/',
+    url: null,
   },
   {
     title: 'Published: Why C++ for Competitive Programming',
@@ -59,11 +59,28 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 };
 
+// True on devices with a real hover pointer (mouse/trackpad); false on touch screens
+const useCanHover = () => {
+  const query = '(hover: hover) and (pointer: fine)';
+  const [canHover, setCanHover] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches
+  );
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = () => setCanHover(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  return canHover;
+};
+
 const About = () => {
   const [hoveredArea, setHoveredArea] = useState<number | null>(null);
+  // Touch devices can't hover, so show every detail there instead of hiding it
+  const canHover = useCanHover();
 
   return (
-    <section id="about" className="py-24 md:py-32">
+    <section id="about" className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         {/* Section header */}
         <FadeIn>
@@ -114,7 +131,7 @@ const About = () => {
                     <div className="text-xl md:text-2xl font-heading font-bold text-[hsl(var(--color-text))] mb-0.5">
                       {stat.value}
                     </div>
-                    <div className="text-[10px] font-mono text-[hsl(var(--color-text-muted))] leading-tight tracking-wide">
+                    <div className="text-[11px] font-mono text-[hsl(var(--color-text-muted))] leading-tight tracking-wide">
                       {stat.label}
                     </div>
                   </div>
@@ -134,12 +151,15 @@ const About = () => {
                 {focusAreas.map((area, i) => (
                   <motion.div
                     key={area.label}
+                    tabIndex={canHover ? 0 : undefined}
                     onMouseEnter={() => setHoveredArea(i)}
                     onMouseLeave={() => setHoveredArea(null)}
-                    className="group relative p-4 rounded-lg border border-white/[0.04] hover:border-clay/20 hover:bg-surface/80 transition-all duration-300 cursor-default"
+                    onFocus={() => setHoveredArea(i)}
+                    onBlur={() => setHoveredArea(null)}
+                    className="group relative p-4 outline-none focus-visible:border-clay/40 rounded-lg border border-white/[0.04] hover:border-clay/20 hover:bg-surface/80 transition-all duration-300 cursor-default"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="text-clay/60 text-sm mt-0.5 font-mono group-hover:text-clay transition-colors">
+                      <span aria-hidden="true" className="text-clay/60 text-sm mt-0.5 font-mono group-hover:text-clay transition-colors">
                         {area.icon}
                       </span>
                       <div>
@@ -149,8 +169,8 @@ const About = () => {
                         <motion.p
                           initial={false}
                           animate={{
-                            height: hoveredArea === i ? 'auto' : 0,
-                            opacity: hoveredArea === i ? 1 : 0,
+                            height: !canHover || hoveredArea === i ? 'auto' : 0,
+                            opacity: !canHover || hoveredArea === i ? 1 : 0,
                           }}
                           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                           className="text-[12px] text-[hsl(var(--color-text-muted))] leading-relaxed overflow-hidden"
@@ -170,22 +190,36 @@ const About = () => {
                 Achievements
               </h3>
               <div className="space-y-2">
-                {achievements.map((item) => (
-                  <a
-                    key={item.title}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-3 rounded-lg border border-white/[0.04] hover:border-white/[0.1] hover:bg-surface/50 transition-all duration-300"
-                  >
-                    <p className="text-[13px] text-[hsl(var(--color-text))] font-medium group-hover:text-clay transition-colors">
-                      {item.title}
-                    </p>
-                    <p className="text-[11px] text-[hsl(var(--color-text-muted))] mt-0.5">
-                      {item.subtitle}
-                    </p>
-                  </a>
-                ))}
+                {achievements.map((item) => {
+                  const content = (
+                    <>
+                      <p className={`text-[13px] text-[hsl(var(--color-text))] font-medium ${item.url ? 'group-hover:text-clay transition-colors' : ''}`}>
+                        {item.title}
+                      </p>
+                      <p className="text-[11px] text-[hsl(var(--color-text-muted))] mt-0.5">
+                        {item.subtitle}
+                      </p>
+                    </>
+                  );
+                  return item.url ? (
+                    <a
+                      key={item.title}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block p-3 rounded-lg border border-white/[0.04] hover:border-white/[0.1] hover:bg-surface/50 transition-all duration-300"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div
+                      key={item.title}
+                      className="block p-3 rounded-lg border border-white/[0.04]"
+                    >
+                      {content}
+                    </div>
+                  );
+                })}
               </div>
             </FadeIn>
           </div>

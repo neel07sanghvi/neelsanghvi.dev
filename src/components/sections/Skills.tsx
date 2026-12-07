@@ -59,7 +59,7 @@ const Skills = () => {
   const headerInView = useInView(headerRef, { once: true, margin: '-60px' });
 
   return (
-    <section id="skills" className="py-24 md:py-32">
+    <section id="skills" className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         {/* Marquee */}
         <div className="overflow-hidden border-y border-white/[0.06] py-4 mb-16">
