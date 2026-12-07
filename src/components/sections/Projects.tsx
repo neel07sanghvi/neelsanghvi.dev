@@ -5,10 +5,8 @@ import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 interface FeaturedProject {
   title: string;
   description: string;
-  /** Simplified data flow, shown when there is no screenshot */
+  /** Simplified data flow, shown as one line under the description */
   flow: string[];
-  /** Optional screenshot in /public, e.g. '/projects/github-analyzer.png' (16:10 works best) */
-  image?: string;
   tech: string[];
   githubUrl: string;
   liveUrl?: string;
@@ -49,29 +47,26 @@ const otherProjects = [
   },
 ];
 
-const FlowStrip = ({ steps }: { steps: string[] }) => (
-  <div
-    aria-hidden="true"
-    className="flex flex-wrap items-center content-center gap-y-2.5 min-h-[120px] md:min-h-[136px] px-4 py-6 rounded-lg border border-white/[0.05] bg-[hsl(var(--color-bg))]/60"
-  >
+const FlowLine = ({ steps }: { steps: string[] }) => (
+  <p className="flex flex-wrap items-center gap-y-1 font-mono text-[12px] leading-relaxed pt-4 mb-4 border-t border-white/[0.06]">
+    <span className="sr-only">Data flow: </span>
     {steps.map((step, i) => (
-      // Arrow sits before each step, so a wrapped line starts with "→ step"
-      <div key={step} className="flex items-center">
+      <span key={step}>
         {i > 0 && (
-          <span className="mx-1.5 text-[hsl(var(--color-text-muted))] text-[11px]">→</span>
+          <span aria-hidden="true" className="mx-2 text-[hsl(var(--color-text-muted))]">→</span>
         )}
         <span
-          className={`font-mono text-[11px] px-2.5 py-1 rounded-md border whitespace-nowrap ${
+          className={`whitespace-nowrap ${
             i === 0 || i === steps.length - 1
-              ? 'border-clay/40 text-clay'
-              : 'border-white/[0.1] text-[hsl(var(--color-taupe))]'
+              ? 'text-clay'
+              : 'text-[hsl(var(--color-taupe))]'
           }`}
         >
           {step}
         </span>
-      </div>
+      </span>
     ))}
-  </div>
+  </p>
 );
 
 const FeaturedTile = ({ project, index }: { project: FeaturedProject; index: number }) => {
@@ -86,20 +81,6 @@ const FeaturedTile = ({ project, index }: { project: FeaturedProject; index: num
       transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
       className="group flex flex-col p-6 md:p-7 rounded-xl border border-white/[0.06] bg-surface/50 hover:border-clay/20 hover:bg-surface transition-all duration-400"
     >
-      {/* Visual: screenshot if provided, otherwise the data flow */}
-      <div className="mb-6">
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={`${project.title} screenshot`}
-            loading="lazy"
-            className="w-full aspect-[16/10] object-cover object-top rounded-lg border border-white/[0.06]"
-          />
-        ) : (
-          <FlowStrip steps={project.flow} />
-        )}
-      </div>
-
       <div className="flex items-start justify-between mb-3">
         <h3 className="text-lg md:text-xl font-heading font-semibold text-[hsl(var(--color-text))] group-hover:text-clay transition-colors duration-300">
           {project.title}
@@ -131,6 +112,8 @@ const FeaturedTile = ({ project, index }: { project: FeaturedProject; index: num
       <p className="text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed mb-5 flex-1">
         {project.description}
       </p>
+
+      <FlowLine steps={project.flow} />
 
       <div className="flex flex-wrap gap-1.5">
         {project.tech.map((t) => (
