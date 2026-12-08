@@ -2,20 +2,6 @@
 // Keep confidential details out: no customer/firm names, internal system names,
 // costs, infrastructure specifics or unreleased features.
 
-export interface Stage {
-  title: string;
-  lines: string[];
-  /** Side-by-side sub-boxes inside the stage (e.g. two scorers) */
-  parts?: { title: string; lines: string[] }[];
-  accent?: boolean;
-}
-
-export interface Flow {
-  label: string;
-  note?: string;
-  stages: Stage[];
-}
-
 export interface DetailCard {
   title: string;
   points: string[];
@@ -43,7 +29,8 @@ export interface CaseStudy {
   };
   built: {
     intro: string;
-    flows: Flow[];
+    /** Keys into diagrams in src/data/diagrams.ts */
+    diagrams: string[];
   };
   steps?: { title: string; items: { title: string; body: string }[] };
   details: { title: string; cards: DetailCard[] }[];
@@ -87,40 +74,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     built: {
       intro:
         'Every case starts from a reference return whose values come from the tax engine, so the right answer is known. The platform generates the documents a preparer would receive for that client, runs the real agent on an isolated copy of the product, and scores the result: deterministically wherever ground truth exists, with an LLM judge panel only where it doesn’t.',
-      flows: [
-        {
-          label: 'One eval run',
-          note: 'Every score is stored with its build, config digest, prompt hash and tax-engine fingerprint',
-          stages: [
-            {
-              title: 'Reference return',
-              lines: ['Known-correct values', 'from the tax engine'],
-              accent: true,
-            },
-            {
-              title: 'Document generator',
-              lines: ['Bind values to templates', 'Render & verify PDFs', 'Realism judge ≥ 0.7'],
-            },
-            {
-              title: 'Isolated product stack',
-              lines: ['Real API + Temporal workers', 'Own Postgres, Mongo, Redis', 'Agent runs once (K=1)'],
-            },
-            {
-              title: 'Score',
-              lines: [],
-              parts: [
-                { title: 'Tax engine', lines: ['Line accuracy', 'Bottom line', 'Fileability'] },
-                { title: 'Judge panel', lines: ['Workflow steps', '3 readings', 'Quoted evidence'] },
-              ],
-            },
-            {
-              title: 'Pinned result',
-              lines: ['Score + provenance', 'Cost per step', 'Rescore any time'],
-              accent: true,
-            },
-          ],
-        },
-      ],
+      diagrams: ['eval-run'],
     },
     steps: {
       title: 'How a run works',
@@ -308,39 +262,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     built: {
       intro:
         'Two halves around one store. A nightly ingestion pipeline discovers, deduplicates, chunks and embeds documents from every source into MongoDB Atlas. A hybrid search pipeline expands each question, searches vectors and BM25 in parallel, fuses and boosts the results, and reranks them before the agent cites anything.',
-      flows: [
-        {
-          label: 'Ingestion · nightly',
-          note: 'Orchestrated by Temporal: daily schedule, retries, per-source isolation, run history kept 180 days',
-          stages: [
-            { title: '138 sources', lines: ['IRS, state rules', 'Courts, regulations'], accent: true },
-            { title: 'Discover', lines: ['Index, sitemap, feed', 'New URLs only'] },
-            { title: 'Scrape', lines: ['Firecrawl batch', 'Clean markdown'] },
-            { title: 'Deduplicate', lines: ['SHA-256 content hash', 'Unique index'] },
-            { title: 'Chunk & embed', lines: ['512 / 1,024 tokens', '1,024-dim vectors'] },
-            { title: 'MongoDB Atlas', lines: ['Vector + BM25', 'One collection'], accent: true },
-          ],
-        },
-        {
-          label: 'Retrieval · per question',
-          note: 'Runs under a 15-second timeout; a failed query variant or reranker degrades instead of failing',
-          stages: [
-            { title: 'Question', lines: ['From the agent'], accent: true },
-            { title: 'Expand', lines: ['+2 legal-style', 'query variants'] },
-            {
-              title: 'Search in parallel',
-              lines: [],
-              parts: [
-                { title: 'Vector', lines: ['Meaning'] },
-                { title: 'BM25', lines: ['Exact terms'] },
-              ],
-            },
-            { title: 'Fuse & boost', lines: ['Weighted RRF, k=60', 'Authority & industry'] },
-            { title: 'LLM rerank', lines: ['Drop wrong industry', 'Keep named sections'] },
-            { title: 'Cited sources', lines: ['To the agent'], accent: true },
-          ],
-        },
-      ],
+      diagrams: ['ingestion', 'retrieval'],
     },
     details: [
       {

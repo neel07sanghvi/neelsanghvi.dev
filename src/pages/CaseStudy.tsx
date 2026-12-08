@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { caseStudies, caseStudyOrder } from '@/data/caseStudies';
-import FlowDiagram from '@/components/case-study/FlowDiagram';
+import PipelineDiagram from '@/components/case-study/PipelineDiagram';
+import { diagrams } from '@/data/diagrams';
 import { usePageMeta } from '@/hooks/use-page-meta';
 import NotFound from './NotFound';
 
@@ -155,9 +156,9 @@ const CaseStudy = () => {
             <p className={bodyText}>{cs.built.intro}</p>
           </Reveal>
           <div className="space-y-6">
-            {cs.built.flows.map((flow) => (
-              <Reveal key={flow.label}>
-                <FlowDiagram flow={flow} />
+            {cs.built.diagrams.map((id) => (
+              <Reveal key={id}>
+                <PipelineDiagram diagram={diagrams[id]} />
               </Reveal>
             ))}
           </div>

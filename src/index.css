@@ -126,6 +126,18 @@
     color: hsl(var(--color-accent));
   }
 
+  /* Interactive pipeline diagram nodes */
+  .diagram-node .node-frame {
+    transition: stroke 0.2s ease, fill 0.2s ease;
+  }
+  .diagram-node:hover .node-frame {
+    stroke: hsl(var(--color-accent) / 0.7);
+  }
+  .diagram-node:focus-visible .node-frame {
+    stroke: hsl(var(--color-accent));
+    stroke-width: 2;
+  }
+
   /* Section number */
   .section-number {
     font-family: var(--font-mono);
