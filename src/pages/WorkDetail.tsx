@@ -1,78 +1,35 @@
 import { useLayoutEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/use-page-meta';
 import CaseStudyLinks from '@/components/case-study/CaseStudyLinks';
+import { workData } from '@/data/work';
+import { caseStudies } from '@/data/caseStudies';
+import { workMeta } from '@/data/routeMeta';
 
-interface WorkEntry {
-  company: string;
-  role: string;
-  period: string;
-  location: string;
-  tech: string[];
-  summary: string;
-  highlights: string[];
-}
-
-const workData: Record<string, WorkEntry> = {
-  instead: {
-    company: 'Instead',
-    role: 'Software Engineer',
-    period: 'March 2026 — Present',
-    location: 'Bengaluru, India',
-    tech: ['Golang', 'Python', 'PostgreSQL', 'MongoDB', 'AWS', 'Temporal'],
-    summary:
-      'Building the AI infrastructure behind a tax automation platform — from LLM evaluation systems and multi-agent orchestration to large-scale document ingestion and hybrid retrieval pipelines.',
-    highlights: [
-      'Established an LLM evaluation platform that runs the tax agent on isolated, production-shaped stacks against synthetic client documents generated from known-correct returns, scoring field-level transcription accuracy (95%) and the bottom-line result with a deterministic tax engine, plus an LLM-as-judge panel for firm-workflow checklists; build-pinned runs catch regressions before release.',
-      'Built a Temporal-orchestrated ingestion pipeline that discovers, deduplicates, chunks, and embeds 3M+ documents from 138 government tax sources (IRS, state agencies, courts) via Firecrawl into MongoDB, keeping the agent\'s research data current and highly retrievable.',
-      'Redesigned the RAG retrieval pipeline with hybrid BM25 + vector search and Reciprocal Rank Fusion re-ranking, fixing gaps in surfacing recent tax guidance; added an embedding cache with TTL and timeout fallback to hold sub-800ms p50 latency.',
-      'Implemented platform controls: a plan-tier quota system (trial, pro, enterprise) using live MongoDB counts and period-windowed counters, with over-limit uploads retained in S3 for retry, plus read-only account impersonation for support via 10-minute scoped JWTs, Go middleware and a PostgreSQL audit trail.',
-      'Architected a multi-agent tax planning system in Golang that automates citation-backed analysis of tax returns, cutting manual research time by 75% and reaching 98% accuracy on cited outputs.',
-      'Migrated OCR from page-by-page vision-LLM processing to Reducto through a custom Go client with retries, Temporal batch pipelines, and unconditional fallback to Textract/LLM so no previously indexable document fails; added per-parse cost tracking and a runtime kill switch that needs no redeploy.',
-      'Designed a persistent memory system on vector storage and PostgreSQL that retains user context (entities, preferences, prior sessions), improving personalization and continuity across conversations.',
-    ],
-  },
-  '6thstreet': {
-    company: '6thStreet',
-    role: 'Software Engineer',
-    period: 'October 2025 — February 2026',
-    location: 'Bengaluru, India',
-    tech: ['Typesense', 'Algolia', 'Node.js', 'React', 'React Native'],
-    summary:
-      'Led the migration of product search infrastructure from Algolia to Typesense and shipped core e-commerce flows across web and mobile.',
-    highlights: [
-      'Spearheaded migration of product search infrastructure from Algolia to Typesense, re-architecting index configurations and query pipelines to reduce search latency across high-traffic catalog pages.',
-      'Shipped Product Listing, Product Detail, and session-based authentication flows for web and extended full feature parity to mobile via React Native.',
-    ],
-  },
-  neomenta: {
-    company: 'Neomenta',
-    role: 'Full Stack Engineer',
-    period: 'February 2023 — March 2025',
-    location: 'Ahmedabad, India',
-    tech: ['Node.js', 'AWS', 'TypeScript', 'LLMs', 'React', 'React Native'],
-    summary:
-      'Built full-stack products spanning LLM-based automation, real-time collaboration systems, and enterprise tracking dashboards.',
-    highlights: [
-      'Delivered an LLM-based ticket triage system using Amazon Bedrock (Claude Sonnet), AWS Lambda, and S3 to automate classification of 300+ monthly support tickets; achieved 99% accuracy via a self-improving feedback loop, saving 600 minutes/month of manual engineering effort.',
-      'Configured AWS SES for transactional email automation and CloudWatch dashboards for data quality observability, reducing ticket input errors and enabling proactive alerting.',
-      'Engineered a WebSocket Pub/Sub system for real-time collaborative editing with conflict resolution, preventing data loss across concurrent multi-user sessions.',
-      'Created a real-time field-sales tracking service using Google Maps API with live location streaming, backed by an analytics dashboard (React ChartJS) surfacing performance metrics and engagement data for stakeholders.',
-    ],
-  },
-};
+/** Renders **bold** markers in highlight text */
+const RichText = ({ text }: { text: string }) => (
+  <>
+    {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith('**') && part.endsWith('**') ? (
+        <strong key={i} className="font-medium text-[hsl(var(--color-text))]">
+          {part.slice(2, -2)}
+        </strong>
+      ) : (
+        part
+      )
+    )}
+  </>
+);
 
 const WorkDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const work = slug ? workData[slug] : null;
 
-  usePageMeta(
-    work ? `${work.company} — ${work.role} | Neel Sanghvi` : 'Not found | Neel Sanghvi',
-    work?.summary
-  );
+  const meta = slug ? workMeta(slug) : null;
+  usePageMeta(meta?.title ?? 'Page not found | Neel Sanghvi', meta?.description, meta?.image, meta?.imageAlt);
 
   // Force scroll to top BEFORE paint — useLayoutEffect runs synchronously
   useLayoutEffect(() => {
@@ -193,7 +150,7 @@ const WorkDetail = () => {
           <div className="space-y-6">
             {work.highlights.map((highlight, i) => (
               <motion.div
-                key={i}
+                key={highlight.text}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
@@ -206,9 +163,20 @@ const WorkDetail = () => {
                 <span className="font-mono text-[12px] text-clay/80 pt-1 shrink-0">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <p className="text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed">
-                  {highlight}
-                </p>
+                <div>
+                  <p className="text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed">
+                    <RichText text={highlight.text} />
+                  </p>
+                  {highlight.caseStudy && caseStudies[highlight.caseStudy] && (
+                    <Link
+                      to={`/work/instead/${highlight.caseStudy}`}
+                      className="group inline-flex items-center gap-1.5 mt-2 font-mono text-[11px] text-clay hover:text-clay-hover transition-colors"
+                    >
+                      Case study: {caseStudies[highlight.caseStudy].title}
+                      <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                    </Link>
+                  )}
+                </div>
               </motion.div>
             ))}
           </div>

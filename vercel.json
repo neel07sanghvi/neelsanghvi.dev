@@ -1,3 +1,28 @@
 {
-  "rewrites": [{ "source": "/((?!.*\\.).*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/work/instead",
+      "destination": "/work/instead/index.html"
+    },
+    {
+      "source": "/work/6thstreet",
+      "destination": "/work/6thstreet/index.html"
+    },
+    {
+      "source": "/work/neomenta",
+      "destination": "/work/neomenta/index.html"
+    },
+    {
+      "source": "/work/instead/eval-platform",
+      "destination": "/work/instead/eval-platform/index.html"
+    },
+    {
+      "source": "/work/instead/tax-research-pipeline",
+      "destination": "/work/instead/tax-research-pipeline/index.html"
+    },
+    {
+      "source": "/((?!.*\\.).*)",
+      "destination": "/index.html"
+    }
+  ]
 }
