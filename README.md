@@ -25,12 +25,20 @@ npm run preview   # serve the production build
 - **Resume:** replace `public/resume.pdf`.
 - **Experience detail pages:** `src/pages/WorkDetail.tsx`.
 - **Links and contact info:** `src/lib/constants.ts`.
-- **Social preview image:** `public/og-image.png` (1200×630).
+- **Social preview images:** `public/og-image.png` and `public/og/<case-study>.png` (1200×630).
+- **Page titles and descriptions:** `src/data/routeMeta.ts`.
 
 ## Deployment
 
-The site is a single-page app. `vercel.json` (Vercel) and `public/_redirects` (Netlify)
-send deep links such as `/work/instead` to `index.html`.
+Hosted on Cloudflare Pages (build command `npm run build`, output `dist`).
+
+- The build writes a static HTML file per page (`dist/work/instead.html`,
+  `dist/work/instead/eval-platform.html`, …) with that page's own title, description and
+  preview image, so link previews and search engines see the right metadata. Flat `.html`
+  files let Pages serve `/work/instead` directly, without redirecting to a trailing slash.
+- Any other path falls back to `index.html` automatically (Pages does this when there is no
+  top-level `404.html`).
+- `public/_headers` gives the hashed files in `/assets` a one-year immutable cache.
 
 ## Contact
 
