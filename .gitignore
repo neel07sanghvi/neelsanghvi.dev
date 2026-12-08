@@ -30,3 +30,6 @@ dist-ssr
 
 # Vite temp files
 vite.config.ts.timestamp-*
+
+# Cloudflare wrangler local state
+.wrangler
