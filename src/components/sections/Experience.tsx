@@ -2,6 +2,7 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import CaseStudyLinks from '@/components/case-study/CaseStudyLinks';
 
 const experiences = [
   {
@@ -116,6 +117,16 @@ const Experience = () => {
             <ExperienceRow key={exp.company} exp={exp} index={i} />
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-12"
+        >
+          <CaseStudyLinks heading="Case studies · Instead" />
+        </motion.div>
       </div>
     </section>
   );
