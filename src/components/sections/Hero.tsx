@@ -37,7 +37,7 @@ const PipelineGraphic = () => {
             strokeWidth="0.3"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.6 + i * 0.1 }}
+            transition={{ duration: 0.8, delay: 0.7 + i * 0.08 }}
           />
         ))}
 
@@ -47,7 +47,7 @@ const PipelineGraphic = () => {
             key={node.label}
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 1.8 + i * 0.1 }}
+            transition={{ duration: 0.5, delay: 0.85 + i * 0.08 }}
           >
             {/* Dot */}
             <circle
@@ -108,7 +108,7 @@ const Hero = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              transition={{ duration: 0.5, delay: 0.05 }}
               className="flex items-center gap-2 font-mono text-[11px] text-[hsl(var(--color-text-secondary))] tracking-[2px] uppercase mb-8"
             >
               <span className="w-[6px] h-[6px] rounded-full bg-online inline-block" />
@@ -122,7 +122,7 @@ const Hero = () => {
                   className="block"
                   initial={{ y: 100 }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                 >
                   Neel
                 </motion.span>
@@ -132,7 +132,7 @@ const Hero = () => {
                   className="block"
                   initial={{ y: 100 }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.7, delay: 0.17, ease: [0.16, 1, 0.3, 1] }}
                 >
                   Sanghvi
                 </motion.span>
@@ -143,7 +143,7 @@ const Hero = () => {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.9 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
               className="text-xl md:text-2xl mb-6"
             >
               <span className="font-serif italic text-clay">AI Systems</span>
@@ -154,7 +154,7 @@ const Hero = () => {
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.6, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="accent-line origin-left mb-6"
             />
 
@@ -162,7 +162,7 @@ const Hero = () => {
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.2 }}
+              transition={{ duration: 0.6, delay: 0.35 }}
               className="text-[15px] text-[hsl(var(--color-text-secondary))] leading-relaxed max-w-lg mb-8"
             >
               I build the production infrastructure behind intelligent systems — LLM
@@ -173,7 +173,7 @@ const Hero = () => {
             <motion.dl
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.3 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
               className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 max-w-lg mb-10 pt-6 border-t border-white/[0.06]"
             >
               {proofPoints.map((point) => (
@@ -192,7 +192,7 @@ const Hero = () => {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.45 }}
+              transition={{ duration: 0.6, delay: 0.55 }}
               className="flex gap-3"
             >
               <a
@@ -215,7 +215,7 @@ const Hero = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.5 }}
+            transition={{ duration: 1, delay: 0.6 }}
             className="hidden md:block"
           >
             <PipelineGraphic />
@@ -226,7 +226,7 @@ const Hero = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 2.5, duration: 0.8 }}
+          transition={{ delay: 1.6, duration: 0.8 }}
           className="hidden md:block absolute bottom-10 left-10"
         >
           <motion.div

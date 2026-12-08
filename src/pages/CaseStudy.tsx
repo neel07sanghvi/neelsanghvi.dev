@@ -9,17 +9,29 @@ import { usePageMeta } from '@/hooks/use-page-meta';
 import { caseStudyMeta } from '@/data/routeMeta';
 import NotFound from './NotFound';
 
-const Reveal = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 16 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-40px' }}
-    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-    className={className}
-  >
-    {children}
-  </motion.div>
-);
+const Reveal = ({
+  children,
+  className = '',
+  as = 'div',
+}: {
+  children: ReactNode;
+  className?: string;
+  /** Render as a list item when used directly inside <ul>/<ol> */
+  as?: 'div' | 'li';
+}) => {
+  const Tag = as === 'li' ? motion.li : motion.div;
+  return (
+    <Tag
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
+    >
+      {children}
+    </Tag>
+  );
+};
 
 const Section = ({ number, title, children }: { number: string; title: string; children: ReactNode }) => (
   <section className="mt-20 md:mt-24">
@@ -169,15 +181,13 @@ const CaseStudy = () => {
               </Reveal>
               <ol className="space-y-5">
                 {cs.steps.items.map((step, i) => (
-                  <Reveal key={step.title}>
-                    <li className="flex gap-4">
+                  <Reveal as="li" key={step.title} className="flex gap-4">
                       <span className="font-mono text-[12px] text-clay/80 pt-0.5 shrink-0">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <p className="text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed">
                         <span className="text-[hsl(var(--color-text))] font-medium">{step.title}.</span> {step.body}
                       </p>
-                    </li>
                   </Reveal>
                 ))}
               </ol>
@@ -254,11 +264,9 @@ const CaseStudy = () => {
         <Section number={num()} title="Results">
           <ul className="max-w-3xl space-y-4">
             {cs.results.map((r) => (
-              <Reveal key={r}>
-                <li className="flex gap-3 text-[15px] text-[hsl(var(--color-text))] leading-relaxed">
+              <Reveal as="li" key={r} className="flex gap-3 text-[15px] text-[hsl(var(--color-text))] leading-relaxed">
                   <span aria-hidden="true" className="text-clay shrink-0">✓</span>
                   {r}
-                </li>
               </Reveal>
             ))}
           </ul>
@@ -268,11 +276,9 @@ const CaseStudy = () => {
         <Section number={num()} title="What's next">
           <ul className="max-w-3xl space-y-3">
             {cs.next.map((item) => (
-              <Reveal key={item}>
-                <li className="flex gap-3 text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed">
+              <Reveal as="li" key={item} className="flex gap-3 text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed">
                   <span aria-hidden="true" className="text-[hsl(var(--color-text-muted))] shrink-0">→</span>
                   {item}
-                </li>
               </Reveal>
             ))}
           </ul>

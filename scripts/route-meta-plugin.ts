@@ -31,7 +31,7 @@ export const renderRouteHtml = (template: string, meta: RouteMeta) => {
 };
 
 /**
- * After the build, write dist/<route>/index.html for every work and case study
+ * After the build, write dist/<route>.html for every work and case study
  * page, each with its own title, description and preview image. Crawlers that
  * don't run JavaScript (LinkedIn, WhatsApp, Slack…) read these; the app itself
  * still boots from the same bundle.
@@ -47,7 +47,10 @@ export const routeMetaPlugin = (): Plugin => {
     closeBundle() {
       const template = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
       for (const meta of allRouteMeta()) {
-        const file = path.join(outDir, meta.path, 'index.html');
+        // Flat files (/work/instead.html) rather than folders (/work/instead/index.html):
+        // Cloudflare Pages serves /work/instead directly from instead.html, while a
+        // folder index makes it 308-redirect to /work/instead/ first.
+        const file = path.join(outDir, `${meta.path}.html`);
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, renderRouteHtml(template, meta));
       }
