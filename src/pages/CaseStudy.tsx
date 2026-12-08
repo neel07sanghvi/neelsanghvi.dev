@@ -6,6 +6,7 @@ import { caseStudies, caseStudyOrder } from '@/data/caseStudies';
 import PipelineDiagram from '@/components/case-study/PipelineDiagram';
 import { diagrams } from '@/data/diagrams';
 import { usePageMeta } from '@/hooks/use-page-meta';
+import { caseStudyMeta } from '@/data/routeMeta';
 import NotFound from './NotFound';
 
 const Reveal = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
@@ -41,10 +42,8 @@ const CaseStudy = () => {
   const { study } = useParams<{ study: string }>();
   const cs = study ? caseStudies[study] : undefined;
 
-  usePageMeta(
-    cs ? `${cs.title} — Case study | Neel Sanghvi` : 'Page not found | Neel Sanghvi',
-    cs?.tagline
-  );
+  const meta = study ? caseStudyMeta(study) : null;
+  usePageMeta(meta?.title ?? 'Page not found | Neel Sanghvi', meta?.description, meta?.image, meta?.imageAlt);
 
   if (!cs) return <NotFound />;
 
