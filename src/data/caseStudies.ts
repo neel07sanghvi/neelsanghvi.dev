@@ -17,7 +17,12 @@ export interface CaseStudy {
   slug: string;
   company: string;
   title: string;
+  /** One plain sentence: homepage card and page header */
+  pitch: string;
+  /** Longer description, used for link previews and other cards */
   tagline: string;
+  /** The 30-second version at the top of the page */
+  summary: { problem: string; built: string; result: string };
   role: string;
   timeline: string;
   stack: string[];
@@ -45,6 +50,12 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: 'eval-platform',
     company: 'Instead',
     title: 'LLM evaluation platform',
+    pitch: 'Shows whether a change made the tax agent better or worse, before release.',
+    summary: {
+      problem: 'Checks were manual. Nobody could prove a prompt or model change helped.',
+      built: 'Synthetic documents with known answers, run through the real product and scored.',
+      result: '95% field-level accuracy, with every score tied to the exact build.',
+    },
     tagline:
       'Scoring a tax-preparation agent against returns with known-correct answers, on isolated copies of the real product, with every score tied to the exact build that produced it.',
     role: 'Designed and built end to end',
@@ -238,6 +249,12 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: 'tax-research-pipeline',
     company: 'Instead',
     title: 'Tax research pipeline',
+    pitch: 'Keeps a tax library current and brings back the right source for each question.',
+    summary: {
+      problem: 'The agent cited the wrong guides, and sources failed without anyone noticing.',
+      built: 'Nightly ingestion of government sources, plus hybrid search that reranks before citing.',
+      result: 'The question that used to fail now cites the right guide, with search under 800ms p50.',
+    },
     tagline:
       'Keeping a tax research agent’s library current across 138 government sources, and making sure the right guidance comes back for every question.',
     role: 'Designed and built end to end',

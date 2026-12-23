@@ -33,18 +33,20 @@ const Reveal = ({
   );
 };
 
-const Section = ({ number, title, children }: { number: string; title: string; children: ReactNode }) => (
-  <section className="mt-20 md:mt-24">
-    <Reveal>
-      <div className="flex items-baseline gap-4 mb-8">
-        <span className="section-number">{number}</span>
-        <h2 className="text-3xl md:text-4xl font-heading font-bold text-[hsl(var(--color-text))] tracking-tight">
-          {title}
-        </h2>
-      </div>
-    </Reveal>
-    {children}
-  </section>
+/** One collapsible section. Native <details>, so it works with the keyboard and find-in-page. */
+const Section = ({ title, hint, children }: { title: string; hint: string; children: ReactNode }) => (
+  <details className="group/section border-t border-white/[0.09] last-of-type:border-b">
+    <summary className="flex items-baseline justify-between gap-5 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-clay">
+      <h3 className="text-lg md:text-xl font-heading font-semibold text-[hsl(var(--color-text))] group-hover/section:text-clay transition-colors">
+        {title}
+      </h3>
+      <span className="flex items-baseline gap-3 shrink-0 text-[14px] text-[hsl(var(--color-text-muted))]">
+        <span className="hidden sm:inline">{hint}</span>
+        <span aria-hidden="true" className="text-lg leading-none text-clay group-open/section:rotate-45 transition-transform">+</span>
+      </span>
+    </summary>
+    <div className="pt-3 pb-12">{children}</div>
+  </details>
 );
 
 const bodyText = 'text-[15px] text-[hsl(var(--color-text-secondary))] leading-relaxed';
@@ -61,8 +63,6 @@ const CaseStudy = () => {
 
   const otherSlug = caseStudyOrder.find((s) => s !== cs.slug);
   const other = otherSlug ? caseStudies[otherSlug] : undefined;
-  let n = 0;
-  const num = () => String(++n).padStart(2, '0');
 
   return (
     <div className="min-h-screen">
@@ -95,10 +95,10 @@ const CaseStudy = () => {
             {cs.title}
           </h1>
           <p className="text-[17px] md:text-lg text-[hsl(var(--color-text-secondary))] leading-relaxed mb-10">
-            {cs.tagline}
+            {cs.pitch}
           </p>
 
-          <dl className="grid sm:grid-cols-3 gap-6 pb-8 border-b border-white/[0.06]">
+          <dl className="grid sm:grid-cols-3 gap-6">
             <div>
               <dt className="font-mono text-[11px] text-[hsl(var(--color-text-muted))] tracking-wide mb-1">Role</dt>
               <dd className="text-[14px] text-[hsl(var(--color-text))]">{cs.role}</dd>
@@ -112,23 +112,53 @@ const CaseStudy = () => {
               <dd className="text-[14px] text-[hsl(var(--color-text))]">{cs.stack.join(', ')}</dd>
             </div>
           </dl>
+        </motion.header>
 
-          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8">
-            {cs.stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse">
-                <dt className="font-mono text-[11px] text-[hsl(var(--color-text-muted))] tracking-wide mt-1">
-                  {s.label}
-                </dt>
-                <dd className="text-2xl md:text-3xl font-heading font-bold text-[hsl(var(--color-text))] tracking-tight">
-                  {s.value}
-                </dd>
+        {/* The 30-second version */}
+        <Reveal className="mt-12">
+          <dl className="grid md:grid-cols-3 rounded-xl border border-white/[0.09] bg-surface divide-y md:divide-y-0 md:divide-x divide-white/[0.09]">
+            {[
+              { label: 'Problem', text: cs.summary.problem },
+              { label: 'What I built', text: cs.summary.built },
+              { label: 'Result', text: cs.summary.result },
+            ].map((item) => (
+              <div key={item.label} className="p-6">
+                <dt className="font-heading text-[17px] font-semibold text-clay mb-2">{item.label}</dt>
+                <dd className="text-[15px] text-[hsl(var(--color-text-secondary))] leading-relaxed">{item.text}</dd>
               </div>
             ))}
           </dl>
-        </motion.header>
+        </Reveal>
+
+        <div className="mt-6">
+          <div className="space-y-6">
+            {cs.built.diagrams.map((id) => (
+              <Reveal key={id}>
+                <PipelineDiagram diagram={diagrams[id]} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10">
+          {cs.stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse">
+              <dt className="font-mono text-[11px] text-[hsl(var(--color-text-muted))] tracking-wide mt-1">
+                {s.label}
+              </dt>
+              <dd className="text-2xl md:text-3xl font-heading font-bold text-[hsl(var(--color-text))] tracking-tight">
+                {s.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <h2 className="mt-20 mb-6 text-3xl md:text-4xl font-heading font-bold text-[hsl(var(--color-text))] tracking-tight">
+          Go deeper
+        </h2>
 
         {/* Problem */}
-        <Section number={num()} title="The problem">
+        <Section title="The problem" hint="Why it was needed">
           <div className="max-w-3xl space-y-5">
             {cs.problem.paragraphs.map((p) => (
               <Reveal key={p.slice(0, 24)}>
@@ -162,23 +192,12 @@ const CaseStudy = () => {
         </Section>
 
         {/* What I built */}
-        <Section number={num()} title="What I built">
+        <Section title={cs.steps?.title ?? 'What I built'} hint={cs.steps ? `${cs.steps.items.length} steps` : 'Overview'}>
           <Reveal className="max-w-3xl mb-10">
             <p className={bodyText}>{cs.built.intro}</p>
           </Reveal>
-          <div className="space-y-6">
-            {cs.built.diagrams.map((id) => (
-              <Reveal key={id}>
-                <PipelineDiagram diagram={diagrams[id]} />
-              </Reveal>
-            ))}
-          </div>
-
           {cs.steps && (
-            <div className="max-w-3xl mt-14">
-              <Reveal>
-                <h3 className={`${labelText} mb-6`}>{cs.steps.title}</h3>
-              </Reveal>
+            <div className="max-w-3xl">
               <ol className="space-y-5">
                 {cs.steps.items.map((step, i) => (
                   <Reveal as="li" key={step.title} className="flex gap-4">
@@ -197,13 +216,13 @@ const CaseStudy = () => {
 
         {/* Detail groups */}
         {cs.details.map((group) => (
-          <Section key={group.title} number={num()} title={group.title}>
+          <Section key={group.title} title={group.title} hint={`${group.cards.length} parts`}>
             <div className="grid md:grid-cols-2 gap-5">
               {group.cards.map((card) => (
                 <Reveal key={card.title} className="rounded-xl border border-white/[0.06] bg-surface/50 p-6 md:[&:last-child:nth-child(odd)]:col-span-2">
-                  <h3 className="font-heading text-[17px] font-semibold text-[hsl(var(--color-text))] mb-4">
+                  <h4 className="font-heading text-[17px] font-semibold text-[hsl(var(--color-text))] mb-4">
                     {card.title}
-                  </h3>
+                  </h4>
                   <ul className="space-y-2.5">
                     {card.points.map((point) => (
                       <li key={point} className="flex gap-3 text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed">
@@ -219,7 +238,7 @@ const CaseStudy = () => {
         ))}
 
         {/* Decisions */}
-        <Section number={num()} title="Key decisions">
+        <Section title="Key decisions" hint={`${cs.decisions.length} trade-offs`}>
           <div className="border-t border-white/[0.06]">
             {cs.decisions.map((d) => (
               <Reveal key={d.choice}>
@@ -240,20 +259,20 @@ const CaseStudy = () => {
         </Section>
 
         {/* Hard parts */}
-        <Section number={num()} title="Hard parts">
+        <Section title="Hard parts" hint={`${cs.hardParts.items.length + 1} problems and fixes`}>
           <Reveal className="rounded-xl border border-clay/25 bg-surface/60 p-6 md:p-8 mb-5">
             <p className={`${labelText} mb-3`}>The hardest problem</p>
-            <h3 className="font-heading text-xl md:text-2xl font-semibold text-[hsl(var(--color-text))] mb-3">
+            <h4 className="font-heading text-xl md:text-2xl font-semibold text-[hsl(var(--color-text))] mb-3">
               {cs.hardParts.lead.title}
-            </h3>
+            </h4>
             <p className={`${bodyText} max-w-3xl`}>{cs.hardParts.lead.body}</p>
           </Reveal>
           <div className="grid md:grid-cols-2 gap-5">
             {cs.hardParts.items.map((item) => (
               <Reveal key={item.title} className="rounded-xl border border-white/[0.06] bg-surface/50 p-6 md:[&:last-child:nth-child(odd)]:col-span-2">
-                <h3 className="font-heading text-[16px] font-semibold text-[hsl(var(--color-text))] mb-2">
+                <h4 className="font-heading text-[16px] font-semibold text-[hsl(var(--color-text))] mb-2">
                   {item.title}
-                </h3>
+                </h4>
                 <p className="text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed">{item.body}</p>
               </Reveal>
             ))}
@@ -261,7 +280,7 @@ const CaseStudy = () => {
         </Section>
 
         {/* Results */}
-        <Section number={num()} title="Results">
+        <Section title="Results" hint={`${cs.results.length} outcomes`}>
           <ul className="max-w-3xl space-y-4">
             {cs.results.map((r) => (
               <Reveal as="li" key={r} className="flex gap-3 text-[15px] text-[hsl(var(--color-text))] leading-relaxed">
@@ -273,7 +292,7 @@ const CaseStudy = () => {
         </Section>
 
         {/* Next */}
-        <Section number={num()} title="What's next">
+        <Section title="What's next" hint="Planned work">
           <ul className="max-w-3xl space-y-3">
             {cs.next.map((item) => (
               <Reveal as="li" key={item} className="flex gap-3 text-[14px] text-[hsl(var(--color-text-secondary))] leading-relaxed">

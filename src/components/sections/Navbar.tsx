@@ -3,9 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { RESUME_LINK } from '@/lib/constants';
 
 const navItems = [
-  { label: 'About', href: '#about', section: 'about' },
-  { label: 'Work', href: '#experience', section: 'experience' },
+  { label: 'Case studies', href: '#case-studies', section: 'case-studies' },
+  { label: 'Experience', href: '#experience', section: 'experience' },
+  { label: 'Skills', href: '#skills', section: 'skills' },
   { label: 'Projects', href: '#projects', section: 'projects' },
+  { label: 'About', href: '#about', section: 'about' },
   { label: 'Contact', href: '#contact', section: 'contact' },
 ];
 
@@ -23,17 +25,13 @@ const Navbar = () => {
         return;
       }
 
-      const sections = ['contact', 'projects', 'skills', 'experience', 'about'];
+      const sections = ['contact', 'about', 'projects', 'skills', 'experience', 'case-studies'];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
           if (rect.top <= 200) {
-            if (id === 'skills') {
-              setActiveSection('experience');
-            } else {
-              setActiveSection(id);
-            }
+            setActiveSection(id);
             break;
           }
         }
@@ -87,14 +85,14 @@ const Navbar = () => {
         </a>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden md:flex items-center gap-4 lg:gap-7">
           {navItems.map((item) => {
             const isActive = activeSection === item.section;
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className={`font-mono text-[11px] tracking-[1.5px] uppercase transition-colors duration-300 ${
+                className={`font-mono text-[11px] lg:text-[12px] tracking-[1px] uppercase transition-colors duration-300 ${
                   isActive
                     ? 'text-[hsl(var(--color-accent))]'
                     : 'text-[hsl(var(--color-text-secondary))] hover:text-[hsl(var(--color-text))]'
@@ -108,7 +106,7 @@ const Navbar = () => {
             href={RESUME_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[11px] tracking-[1.5px] uppercase text-[hsl(var(--color-taupe))] hover:text-[hsl(var(--color-accent))] transition-colors duration-300 pl-4 border-l border-white/[0.06]"
+            className="font-mono text-[11px] lg:text-[12px] tracking-[1px] uppercase text-[hsl(var(--color-taupe))] hover:text-[hsl(var(--color-accent))] transition-colors duration-300 pl-4 border-l border-white/[0.06]"
           >
             Resume
           </a>

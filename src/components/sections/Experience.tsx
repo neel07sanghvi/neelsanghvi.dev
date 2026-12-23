@@ -1,8 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import CaseStudyLinks from '@/components/case-study/CaseStudyLinks';
 
 const experiences = [
   {
@@ -57,35 +55,38 @@ const ExperienceRow = ({
     >
       <Link
         to={exp.slug}
-        className="group block py-7 border-b border-white/[0.06] last:border-b-0 hover:bg-white/[0.015] transition-colors duration-300 -mx-4 px-4 rounded-lg"
+        className="group block py-7 border-b border-white/[0.06] last:border-b-0 hover:bg-surface transition-colors duration-300 -mx-4 px-4 rounded-lg"
       >
         <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1 mb-2">
           <div className="flex-1">
-            <div className="flex items-center gap-2">
-              <h3 className="text-xl md:text-[22px] font-heading font-semibold text-[hsl(var(--color-text))] tracking-tight group-hover:text-clay transition-colors duration-300">
-                {exp.company}
-              </h3>
-              <ArrowUpRight className="w-4 h-4 text-[hsl(var(--color-text-muted))] opacity-0 group-hover:opacity-100 group-hover:text-clay transition-all duration-300 -translate-y-0.5 group-hover:translate-y-0 translate-x-0 group-hover:translate-x-0.5" />
-            </div>
-            <p className="text-[14px] font-serif italic text-taupe">
+            <h3 className="text-[22px] md:text-[26px] font-heading font-semibold text-[hsl(var(--color-text))] tracking-tight group-hover:text-clay transition-colors duration-300">
+              {exp.company}
+            </h3>
+            <p className="mt-1 text-[16px] font-serif italic text-taupe">
               {exp.role}
             </p>
           </div>
-          <span className="font-mono text-[11px] text-[hsl(var(--color-text-secondary))] tracking-wider md:pt-1.5 shrink-0">
+          <span className="font-mono text-[13px] text-[hsl(var(--color-text-secondary))] tracking-wider md:pt-1.5 shrink-0">
             {exp.period}
           </span>
         </div>
 
-        <p className="text-[13px] text-[hsl(var(--color-text-muted))] leading-relaxed mb-3">
+        <p className="text-[15px] md:text-base text-[hsl(var(--color-text-secondary))] leading-relaxed mb-4">
           {exp.description}
         </p>
 
-        <div className="flex flex-wrap gap-1.5">
-          {exp.tech.map((t) => (
-            <span key={t} className="tech-pill">
-              {t}
-            </span>
-          ))}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
+            {exp.tech.map((t) => (
+              <span key={t} className="tech-pill !text-[13px]">
+                {t}
+              </span>
+            ))}
+          </div>
+          <span className="shrink-0 text-[15px] font-medium text-clay">
+            View {exp.company} work{' '}
+            <span aria-hidden="true" className="inline-block group-hover:translate-x-1 transition-transform">→</span>
+          </span>
         </div>
       </Link>
     </motion.div>
@@ -117,16 +118,6 @@ const Experience = () => {
             <ExperienceRow key={exp.company} exp={exp} index={i} />
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12"
-        >
-          <CaseStudyLinks heading="Case studies · Instead" />
-        </motion.div>
       </div>
     </section>
   );

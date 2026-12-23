@@ -24,6 +24,8 @@ npm run preview   # serve the production build
 
 - **Resume:** replace `public/resume.pdf`.
 - **Experience detail pages:** `src/pages/WorkDetail.tsx`.
+- **Case studies:** `src/data/caseStudies.ts` (`pitch` and `summary` are the short version shown first).
+- **Homepage demo:** script in `src/data/demo.ts`, small diagrams in `src/data/flows.ts`.
 - **Links and contact info:** `src/lib/constants.ts`.
 - **Social preview images:** `public/og-image.png` and `public/og/<case-study>.png` (1200×630).
 - **Page titles and descriptions:** `src/data/routeMeta.ts`.

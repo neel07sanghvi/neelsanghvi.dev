@@ -85,7 +85,7 @@ const About = () => {
         {/* Section header */}
         <FadeIn>
           <div className="flex items-baseline gap-4 mb-12">
-            <span className="section-number">01</span>
+            <span className="section-number">05</span>
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-[hsl(var(--color-text))]">
               About
             </h2>

@@ -83,7 +83,7 @@ const Contact = () => {
           className="mb-12"
         >
           <div className="flex items-baseline gap-4 mb-6">
-            <span className="section-number">05</span>
+            <span className="section-number">06</span>
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-[hsl(var(--color-text))]">
               Contact
             </h2>

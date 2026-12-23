@@ -1,6 +1,7 @@
 import SmoothScrollProvider from '@/components/providers/SmoothScrollProvider';
 import Navbar from '@/components/sections/Navbar';
 import Hero from '@/components/sections/Hero';
+import CaseStudies from '@/components/sections/CaseStudies';
 import About from '@/components/sections/About';
 import Experience from '@/components/sections/Experience';
 import Skills from '@/components/sections/Skills';
@@ -17,10 +18,11 @@ const Index = () => {
 
       <main className="relative">
         <Hero />
-        <About />
+        <CaseStudies />
         <Experience />
         <Skills />
         <Projects />
+        <About />
         <Contact />
       </main>
     </SmoothScrollProvider>

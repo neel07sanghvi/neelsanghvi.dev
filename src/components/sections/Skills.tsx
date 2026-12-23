@@ -91,7 +91,7 @@ const SkillRow = ({ group, index }: { group: (typeof skillGroups)[0]; index: num
         {group.skills.map((skill) => (
           <li
             key={skill.name}
-            className={`font-mono text-[12px] px-3 py-1 rounded-full border ${
+            className={`font-mono text-[13px] px-3 py-1 rounded-full border ${
               skill.prod
                 ? 'border-clay/40 text-[hsl(var(--color-text))] bg-clay/[0.06]'
                 : 'border-white/[0.1] text-[hsl(var(--color-text-secondary))]'
@@ -119,7 +119,7 @@ const Skills = () => {
             {[...marqueeSkills, ...marqueeSkills].map((skill, i) => (
               <span
                 key={`${skill}-${i}`}
-                className="font-mono text-[13px] text-[hsl(var(--color-text-muted))] tracking-wider whitespace-nowrap mx-4"
+                className="font-mono text-[15px] text-[hsl(var(--color-text-secondary))] tracking-wider whitespace-nowrap mx-4"
               >
                 {skill}
                 <span className="text-clay/40 ml-4">·</span>
